@@ -6,7 +6,7 @@
 - [Repositories](https://github.com/amybuck/opx-docs/wiki/Repositories)
 - [Hardware virtualization](https://github.com/amybuck/opx-docs/wiki/Hardware-virtualization)
 - [Install Base on Dell S6000-ON platform](https://github.com/amybuck/opx-docs/wiki/Install-Base-on-Dell-S6000-ON-platform)
-- Build OpenSwitch
+- [Build ONIE NOS installer image](https://github.com/amybuck/opx-docs/wiki/Build-ONIE-NOS-installer-image)
 - Operations and Commands
 - Network configuration
 - Programming
