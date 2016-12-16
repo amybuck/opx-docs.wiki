@@ -5,7 +5,7 @@
 - [Base architecture](https://github.com/amybuck/opx-docs/wiki/Base-architecture)
 - [Repositories](https://github.com/amybuck/opx-docs/wiki/Repositories)
 - [Hardware virtualization](https://github.com/amybuck/opx-docs/wiki/Hardware-virtualization)
-- Installation
+- [Install OpenSwitch on Dell S6000-ON platform](https://github.com/amybuck/opx-docs/wiki/Install-OpenSwitch-on-Dell-S6000-ON-platform)
 - Build OpenSwitch
 - Operations and Commands
 - Network configuration
