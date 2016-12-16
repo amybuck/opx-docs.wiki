@@ -1,1 +1,0 @@
-This information describes how to install the OpenSwitch Base NAS on the S6000-ON series.
