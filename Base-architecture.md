@@ -12,3 +12,8 @@ This information describes how Base provides an abstraction of hardware devices 
 
 ## Linux infrastructure
 The Linux infrastructure consists of a collection of services, libraries, and utilities pre-installed in an OpenSwitch generic image. Together with the Linux kernel, these components provide the foundation for the implementation of the OpenSwitch Base NAS host-adapter software components.
+
+## Control plane services
+The CPS provides an object-centric framework that mediates interactions between applications, and enables user applications to interact with software components. The CPS defines two types of application roles - clients and servers.
+
+Client applications 
