@@ -9,6 +9,7 @@ Support for hardware simulation includes:
 - All create/set/get/delete operations supported by the OpenSwitch object library
 - Limited control plane functionality (Layer 3 routing only)
 - Limited number of switch ports (virtual machine platform-independent)
+
 Support for simulated hardware platform events for hardware simulation includes:
 - Device (transceiver, PSU, fan tray) insertion/removal
 - Device (fan, PSU) failures
