@@ -2,6 +2,7 @@ This information provides a list of all Base repositories which are mapped to ar
 
 > **IMPORTANT**: The SAI implementation is provided as a set of binary shared object libraries which contain proprietary third-party code and cannot be open sourced.
 
+| Respository | Description |
 |------------|-------------|
 | opx-base-model | YANG definitions |
 | opx-bcm-lkm | Broadcom Loadable Kernel Module |
