@@ -4,7 +4,7 @@
 - [NAS run-time](https://github.com/amybuck/opx-docs/wiki/NAS-run-time)
 - [Base architecture](https://github.com/amybuck/opx-docs/wiki/Base-architecture)
 - [Repositories](https://github.com/amybuck/opx-docs/wiki/Repositories)
-- Virtualization
+- [Hardware virtualization](https://github.com/amybuck/opx-docs/wiki/Hardware-virtualization)
 - Installation
 - Build OpenSwitch
 - Operations and Commands
