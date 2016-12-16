@@ -1,6 +1,6 @@
 # Welcome to the OpenSwitch Base documentation!
 
-- OpenSwitch Base system overview
+- [OpenSwitch Base system overview](https://github.com/amybuck/opx-docs/wiki/OpenSwitch-Base-system-overview)
 - NAS run-time
 - Architecture
 - Repositories
