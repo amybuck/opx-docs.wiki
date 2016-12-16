@@ -1,0 +1,1 @@
+This information provides a list of all Base repositories which are mapped to architecture components. Each repository contains a README file that provides a detailed description of the repository.
