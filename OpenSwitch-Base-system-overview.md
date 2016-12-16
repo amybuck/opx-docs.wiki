@@ -6,3 +6,7 @@ This information describes how to obtain source code, build, install, and use th
 
 ## Features
 - Provides an abstraction of hardware devices of network switch platforms in a Linux OS environment
+- Uses standard open source software including an ONIE installer, and an unmodified Linux kernel based on Debian Jessie distribution
+- Provides a robust and flexible programmatic API - control plan services (CPS)
+- Accesses OpenSwitch networking features using either the Linux standard API or the CPS
+- Provides a rich set of networking features including full access to the network processing unit (NPU) access control list (ACL) and quality of service (QoS) functionality using the CPS
