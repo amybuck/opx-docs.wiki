@@ -3,7 +3,7 @@
 - [OpenSwitch Base system overview](https://github.com/amybuck/opx-docs/wiki/OpenSwitch-Base-system-overview)
 - [NAS run-time](https://github.com/amybuck/opx-docs/wiki/NAS-run-time)
 - [Base architecture](https://github.com/amybuck/opx-docs/wiki/Base-architecture)
-- [Base Repositories](https://github.com/amybuck/opx-docs/wiki/Base-Repositories)
+- [Repositories](https://github.com/amybuck/opx-docs/wiki/Repositories)
 - Virtualization
 - Installation
 - Build OpenSwitch
