@@ -24,3 +24,41 @@ The CPS services support a publisher/subscriber model. Server application publis
 The NAS manages the high-level NPU abstraction and adaptation, and abstracts and aggregates the core functionality required for networking access at Layer 1 (physical), Layer 2 (VLAN, link aggregation), Layer 3 (routing), ACL, QoS, and network monitoring.
 
 The NAS enables adaptation of the low-level switch abstraction provided by the SAI for standard Linux networking APIs and interfaces, and CPS API functionality. The NAS is also responsible for providing packet I/O services using the Linux kernel IP stack.
+
+## Switch abstraction interface
+The SAI API is based on the Open Compute Project SAI API specification (see SAIO). The NAS implementation uses the SAI API, rather than a vendor-dependent SDK API to access NPU services.
+
+## Platform adaptation service
+The PAS provides a higher-level abstraction and aggregation of the functionality provided by the SDI component, and implements the object models associated with system devices. The PAS monitors system devices and reports (publishes) status changes or faults as events. It also allows user applications to retrieve current status information and set control variables of system devices.
+
+The PAS object API allows user applications to:
+- Read current values reported by temperature sensors
+- Get and set fan speed values
+- Read power levels reported by PSUs
+- Get system inventory and EEPROM information
+- Set transceiver module state (Tx laster on/off) and get module information
+
+The PAS detects:
+- Common field replaceable units (FRUs) such as PSUs and fans, and insertion and removal events
+- Over-temperature events for pre-defined temperature thresholds
+- Transceiver insertion on physical ports
+
+## System device interface
+A system device refers to a hardware component including:
+- Fans/cooling devices
+- Power supplies
+- Temperature sensors
+- LEDs
+- EEPROM
+- Programmable devices
+- Transceivers
+
+All hardware components except for NPUs are abstracted as system devices. The SDI API defines a low-level platform-independent abstraction for all types of system devices. Only system device drivers that implement the SDI API are hardware-specific — the API itself is hardware-independent.
+
+The implementation of the SDI API can use any appr9oach suitable for a given platform or vendor:
+- `sysfs` access to Linux kernel device drivers
+- User space device drivers using UIO or other methods
+- New vendor-specific kernel methods accessible through `sysfs`, netlink, or `ioctl` calls 
+- Combination of any of these methods
+
+Other approaches not mentioned are also possible, as long as the implementation supports SDI API.
