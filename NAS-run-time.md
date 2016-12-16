@@ -23,3 +23,13 @@ Applications receive packets from the Linux IP stack using standard sockets. App
 
 ## OpenSwitch object library services
 The NAS daemon registers with the object library as a server application to provide programmability of the NPU. The NAS performs create, delete, set, and get operations for objects which model the networking functionality. The PAS daemon also registers with the OpenSwitch object library service as a server application to provide programmability for system devices.
+
+## File system organization
+The OpenSwitch NAS host-adapter uses a standard Linux ext4 file system. The Linux packages required for OpenSwitch software are installed on the file system as per standard package locations.
+- '/usr/bin' - Contains binaries, libraries, and YANG models.
+- '/etc/openswitch/' - Contains platform description files and default configuration files
+
+The platform files contain hardware module descriptions that apply to the current platform - the number of physical ports, fans, and power supplies. The default configuration files contain initialization applicable to the current platform, such as the initial SAI configuration and system ACL rules applied at initialization.
+
+## System startup
+OpenSwitch Bases use the 'systemd' framework to define the system startup sequence - unit definitions are stored in the '/lib/systemd/system/opx-nas-init.service'.
