@@ -7,10 +7,19 @@ A simple host OS virtualization infrastructure allows user applications to creat
 ## Hardware simulation
 Support for hardware simulation includes:
 - All create/set/get/delete operations supported by the OpenSwitch object library
+- Simulated hardware platform events
 - Limited control plane functionality (Layer 3 routing only)
 - Limited number of switch ports (virtual machine platform-independent)
 
-Support for simulated hardware platform events for hardware simulation includes:
+Support for simulated hardware platform events includes:
 - Device (transceiver, PSU, fan tray) insertion/removal
 - Device (fan, PSU) failures
 - Device state change (temperature increase/decrease, power utilization increase/decrease, cable insertion/removal - link up/down)
+
+## Install software on virtual machine
+You can install OpenSwitch on a virtual machine, similar to installing Base on hardware platforms.
+
+The following lists the main differences:
+- A host machine running Linux, Windows, or Mac OS X with at least 8GB of RAM and 100GB available disk space, and Virtual Box installed. The instructions to Create Virtual Machine have been tested on Ubuntu 16.04LTS, Windows 7, and Mac OS X El Capitan.
+- The virtual machine needs to have one network interface configured for the Management interface (Network Adapter 1, eth0). This is automatically created when using the VM tool (see Create Virtual Machine).
+- Install the corresponding SDI and SAI packages that access simulated hardware instead of the OpenSwitch Base SDI and SAI packages.
