@@ -12,5 +12,5 @@
 - Programming
 - Topologies
 - Troubleshooting
-- Contributing to OpenSwitch
+- [Contributing to Base](https://github.com/amybuck/opx-docs/wiki/Contributing-to-Base)
 - Reporting bugs
