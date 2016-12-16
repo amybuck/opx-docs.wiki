@@ -1,0 +1,1 @@
+This information describes how to build an ONIE-compatible network operating system (NOS) installer image for network devices, and also build Docker images running inside the NOS.
