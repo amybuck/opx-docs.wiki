@@ -40,5 +40,5 @@ The NAS Layer 2 security module provides L2 802.1x-related services requested by
 | Authentication | Type | Description |
 |---|---|
 | Port-based authentication | Multi-host | Promiscuous MAC mode set to trap packets for all clients |
-| MAC-based authentication | Multi-auth | Specific client mac address set to trap packets for the port. The above achieved using Hardware Flags set for the specific port. 
+| MAC-based authentication | Multi-auth | Specific client mac address set to trap packets for the port. The above achieved using Hardware Flags set for the specific port. |
 | MAC authentication | Bypass | Unknown mac address packets are punted to CPU to 802.1x module in CPS layer. Source discard for specific mac addresses |
