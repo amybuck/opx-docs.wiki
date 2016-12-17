@@ -4,7 +4,7 @@
 - [NAS run-time](https://github.com/amybuck/opx-docs/wiki/NAS-run-time)
 - [Base architecture](https://github.com/amybuck/opx-docs/wiki/Base-architecture)
 - [Network adaptation service]
-- [Repositories](https://github.com/amybuck/opx-docs/wiki/Repositories)
+- [NAS repositories](https://github.com/amybuck/opx-docs/wiki/NAS-repositories)
 - [Hardware virtualization](https://github.com/amybuck/opx-docs/wiki/Hardware-virtualization)
 - [Install Base on Dell S6000-ON platform](https://github.com/amybuck/opx-docs/wiki/Install-Base-on-Dell-S6000-ON-platform)
 - [Build ONIE NOS installer image](https://github.com/amybuck/opx-docs/wiki/Build-ONIE-NOS-installer-image)
