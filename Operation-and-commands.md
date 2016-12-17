@@ -1,0 +1,1 @@
+This information describes the standard Linux Debian distribution operation and commands for the OpenSwitch Base NAS host-adapter package.
