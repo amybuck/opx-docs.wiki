@@ -64,3 +64,15 @@ The implementation of the SDI API can use any appr9oach suitable for a given pla
 - Combination of any of these methods
 
 Other approaches not mentioned are also possible, as long as the implementation supports SDI API.
+
+[insert image]
+
+This example shows a simple implementation of the standard SDI function `sdi_temperature_get` using `sysfs`.
+
+### Platform description infrastructure
+The platform description infrastructure describes platform-specific configuration parameters — number of ports per system, supported transceiver modules, mapping of Linux interfaces to physical ports, and number of fans and power supply units. This component also contains the platform-specific system startup configuration and scripts.
+
+### Applications and tools
+The OpenSwitch software provides a set of tools and commands that allow system administrators to access hardware functionality such as physical port, transceiver information, and system inventory (see Operation and Commands for more information).
+
+A thermal control application is also provided to prevent damage of hardware components in case of overheating and/or fan failure.
