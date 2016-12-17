@@ -27,5 +27,7 @@
 - CPS application templates
 - Topologies
 - Troubleshooting
+
+### Contributing
 - [Contributing to Base](https://github.com/amybuck/opx-docs/wiki/Contributing-to-Base)
 - Reporting bugs
