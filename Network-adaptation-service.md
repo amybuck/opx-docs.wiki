@@ -6,7 +6,7 @@ The NAS has the following goals:
 - Provide a CPS API (at northbound) for third-party development that provides a series of building blocks on which applications can be constructed
 - Support the packet I/O functionality of the NPU
 - Integrate the Linux OS with the NPU functionality
-- NAS holds the core functionality in programming various NPU functions including Layer 2, Layer 3, routing, ACL, and QoS
+- Hold the core functionality in programming various NPU functions including Layer 2, Layer 3, routing, ACL, and QoS
 - Provide a single interface to multiple types of NPUs. NAS contains NDI functionality which interfaces with SAI. NDI aggregates and abstracts access to all networking device information, as well as topology details for programming each NPU.
 - NAS interfaces (at southbound) with the lower HAL SAI which holds the NPU abstraction as the shim layer with some minimal intelligence.
 
