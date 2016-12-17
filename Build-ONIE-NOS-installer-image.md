@@ -29,7 +29,6 @@ The user name is 'admin' and the password is 'YourPaSsWoRd'.
 
 The root is disabled, but the created user could sudo.
 
-
 ## Build Docker images
 
     ./build_docker.sh docker-sswsyncd
@@ -38,3 +37,6 @@ The root is disabled, but the created user could sudo.
     ./build_docker.sh docker-snmp
     ./build_docker.sh docker-lldp
     ./build_docker.sh docker-basic_router
+
+## OpenSwitch build system
+TBD
