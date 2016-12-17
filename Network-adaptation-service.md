@@ -13,3 +13,32 @@ The NAS has the following goals:
 NAS integrates with Linux in such a way that open source applications like Quagga and a standard DHCP server can be used without modification.
 
 [insert image]
+
+## Linux adaptation
+The NAS daemon integrates standard Linux network APIs with NPU hardware functionality, and registers and listens to networking (netlink) events. See [Detailed Linux adaptation] for more information.
+
+## Network configuration
+The NAS handles the networking functionality. The NAS daemon listens to netlink events for Layer 2 and Layer 3 configurations, and programs the NPU. See [Detailed network configuration] for more information.
+
+## Layer 2
+NAS-Layer 2 provides the interface to enable core L2 functionality and related protocols. See [Detailed Layer 2] and [Detailed VLAN design] for more information.
+
+## Link aggregation
+LAG (link aggregation) also known as interface bonding, joins multiple physical interfaces together into a virtual interface, known as a bond interface. See [Detailed LAG] for more information.
+
+## Link layer discover protocol
+Ethernet switches use LLDP to learn and distribute device information on network links. The information enables the switch to quickly identify a variety of devices, resulting in a LAN that interoperates smoothly and efficiently. See [Detailed LLDP] for more information.
+
+## Media access control
+NAS Layer 2 MAC module handles L2 FDB-related functionality. Its primary responsibilities are to provide FDB related services, port security features requested by the applications. In turn, the NAS L2 MAC module facilitates to program necessary information to the Linux kernel and underlying NPU through the SAI module. 
+
+One of the important functions of this module is to interface with netlink messages. It listens to the netlink message for FDB/interface related information and takes necessary actions, sends netlink/ioctl to set anything required in the kernel.
+
+## Layer 2 security
+The NAS Layer 2 security module provides L2 802.1x-related services requested by the applications. This module facilitates the following services in the NAS layer via NAS L2 APIs 
+
+| Authentication | Description |
+|---|---|
+| Port-based authentication | Multi-host - promiscuous MAC mode set to trap packets for all clients |
+| MAC-based authentication | Multi-auth - Specific client mac address set to trap packets for the port. The above achieved using Hardware Flags set for the specific port. 
+- MAC authentication bypass • Unknown mac address packets are punted to CPU to 802.1x module in CPS layer • Source discard for specific mac addresses
