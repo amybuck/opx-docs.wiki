@@ -39,6 +39,19 @@ The NAS Layer 2 security module provides L2 802.1x-related services requested by
 
 | Authentication | Type | Description |
 |---|---|---|
-| Port-based authentication | Multi-host | Promiscuous MAC mode set to trap packets for all clients |
+| Port-based authentication | Multi-host | Promiscuous MAC mode set to trap packets for all clients. |
 | MAC-based authentication | Multi-auth | Specific client MAC address set to trap packets for the port. The above achieved using hardware flags set for the specific port. |
-| MAC authentication | Bypass | Unknown mac address packets are punted to CPU to 802.1x module in CPS layer. Source discard for specific mac addresses |
+| MAC authentication | Bypass | Unknown mac address packets are punted to CPU to 802.1x module in CPS layer. Source discard for specific mac addresses. |
+
+## NAS STG
+NAS L2 STG module provides an interface to CPS layer/third-party application developer to access NPU capabilities to run xSTP (RSTP/MSTP/PVST) protocols on top of it. NAS STG module does not handle any protocol level details nor it has any protocol knowledge. 
+
+NAS L2 STG is also responsible for receiving netlink events from kernel to provide support for kernel STP protocol in NPU. NAS L2 STG also programs the STP state of kernel interfaces using netlink events based on CPS layer/third-party STP protocol stack. NAS L2 STG module uses SAI STP module underneath to provide NPU capabilities related to STG. See [Detailed STG] for more information.
+
+## Layer 3
+The NAS-routing subsystem consists of the core functionality of Layer 3 routing and forwarding information base (FIB) and maintains a consolidated view of best routes and its adjacency database received from Linux kernel routing table (KFIB), or an external RTM via CPS interface. 
+
+NAS-routing assists in programming the correct L3 routes and dependent resolved L3 next-hops and its adjacency information into related L3 routing tables in the NPUs for Layer 3 forwarding information. See [Detailed Layer 3] for more information.
+
+## Interface management
+Linux interfaces are created during bootup and represent the physical ports on the NPU in a one-to-one mapping. The internal Linux interfaces allow applications to configure physical port parameters including MTU, port state, and link state. Linux interfaces also provide packet I/O functionality and support applications in control plane transmission (sending and receiving). See [Detailed interface design] for more information.
