@@ -1,4 +1,4 @@
-### Welcome to the OpenSwitch Base documentation!
+## Welcome to the OpenSwitch Base documentation!
 
 - [OpenSwitch Base system overview](https://github.com/amybuck/opx-docs/wiki/OpenSwitch-Base-system-overview)
 - [NAS run-time](https://github.com/amybuck/opx-docs/wiki/NAS-run-time)
@@ -8,8 +8,23 @@
 - [Install Base on Dell S6000-ON platform](https://github.com/amybuck/opx-docs/wiki/Install-Base-on-Dell-S6000-ON-platform)
 - [Build ONIE NOS installer image](https://github.com/amybuck/opx-docs/wiki/Build-ONIE-NOS-installer-image)
 - Operations and Commands
-- Network configuration
-- Programming
+
+### Network configuration
+- CPS API network configuration
+- Interfaces
+- Layer 2
+- Layer 3
+- Monitoring
+- Access control lists
+- Quality of service
+
+### Programming
+- Application programming for OpenSwitch
+- YANG object modeling
+- YANG model reference
+- C header generated from YANG model
+- Programming examples
+- CPS application templates
 - Topologies
 - Troubleshooting
 - [Contributing to Base](https://github.com/amybuck/opx-docs/wiki/Contributing-to-Base)
