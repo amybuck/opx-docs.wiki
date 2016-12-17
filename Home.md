@@ -25,8 +25,10 @@
 - C header generated from YANG model
 - Programming examples
 - CPS application templates
-- Topologies
-- Troubleshooting
+
+### Topologies
+
+### Troubleshooting
 
 ### Contributing
 - [Contributing to OpenSwitch Base](https://github.com/amybuck/opx-docs/wiki/Contributing-to-Base)
