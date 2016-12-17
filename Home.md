@@ -8,7 +8,7 @@
 - [Hardware virtualization](https://github.com/amybuck/opx-docs/wiki/Hardware-virtualization)
 - [Install Base on Dell S6000-ON platform](https://github.com/amybuck/opx-docs/wiki/Install-Base-on-Dell-S6000-ON-platform)
 - [Build ONIE NOS installer image](https://github.com/amybuck/opx-docs/wiki/Build-ONIE-NOS-installer-image)
-- Operations and Commands
+- [Operations and commands](https://github.com/amybuck/opx-docs/wiki/Operation-and-commands)
 
 ### Network configuration
 - CPS API network configuration
