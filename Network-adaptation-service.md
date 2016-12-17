@@ -1,6 +1,6 @@
 NAS provides a CPS API for managing the NPU functionality. NAS holds the core functionality of a network switch/router for Layer 2/Layer 3 forwarding and switching.
 
-> **NOTE**: NAS should not be application or protocol aware. This allows applications to be changed without requiring a change to the NAS.
+> **NOTE**: NAS should not be application or protocol aware, as this allows applications to be changed without requiring a change to the NAS.
 
 The NAS has the following goals:
 - Provide a CPS API (at northbound) for third-party development that provides a series of building blocks on which applications can be constructed
