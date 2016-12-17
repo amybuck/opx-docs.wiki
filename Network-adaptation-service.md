@@ -11,4 +11,5 @@ The NAS has the following goals:
 - NAS interfaces (at southbound) with the lower HAL SAI which holds the NPU abstraction as the shim layer with some minimal intelligence.
 
 NAS integrates with Linux in such a way that open source applications like Quagga and a standard DHCP server can be used without modification.
+
 [insert image]
