@@ -3,6 +3,7 @@
 - [OpenSwitch Base system overview](https://github.com/amybuck/opx-docs/wiki/OpenSwitch-Base-system-overview)
 - [NAS run-time](https://github.com/amybuck/opx-docs/wiki/NAS-run-time)
 - [Base architecture](https://github.com/amybuck/opx-docs/wiki/Base-architecture)
+- [Network adaption service]
 - [Repositories](https://github.com/amybuck/opx-docs/wiki/Repositories)
 - [Hardware virtualization](https://github.com/amybuck/opx-docs/wiki/Hardware-virtualization)
 - [Install Base on Dell S6000-ON platform](https://github.com/amybuck/opx-docs/wiki/Install-Base-on-Dell-S6000-ON-platform)
