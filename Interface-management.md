@@ -13,4 +13,5 @@ This object model provides a list of all front panel ports in the system that ar
 
 | Name | Description |
 |------------|-------------|
-| unit-id | The chassis that contains the front panel port information |
+| unit-id | Chassis that contains the front panel port information |
+| slot-id | Contains the hardware port ID |
