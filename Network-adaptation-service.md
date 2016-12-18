@@ -15,10 +15,19 @@ NAS integrates with Linux in such a way that open source applications like Quagg
 [insert image]
 
 ## Linux adaptation
-The NAS daemon integrates standard Linux network APIs with NPU hardware functionality, and registers and listens to networking (netlink) events. See [Detailed Linux adaptation] for more information.
+The NAS daemon integrates standard Linux network APIs with NPU hardware functionality, and registers and listens to networking (netlink) events. 
+
+### NAS Linux adaptation functionality
+- The NAS daemon integrates standard Linux network APIs with NPU hardware functionality, and registers and listens to networking (netlink) events.
+- When it receives an event, the NAS daemon processes the event contents and programs the NPU with relevant information, such as enabling/disabling an interface, adding/removing a route, or adding/deleting a VLAN.
+- Internal tap devices are used to associate physical ports on the NPU with Linux interfaces. When the NAS detects a change in physical port status (up/down), the daemon propagates the new port status to the associated tap device.
+- Packet I/O describes control-plane packet forwarding between physical ports and associated Linux interfaces. Packet I/O is implemented as a standalone thread of the NAS daemon. Packets received by the NPU are forwarded to the CPU.
+- The packet I/O thread receives the packet through the SAI API callback. Each received packet contains the identity of the source physical port. The packet I/O module injects the packet to the tap device associated with the source physical port.
+- Applications receive packets from the Linux IP stack using standard sockets.
+- Applications use tap devices to transmit packets. The packet I/O thread receives the transmitted packet from the Linux IP stack. Based on the source tap device of the packet, the transmitted packet is forwarded to the associated physical port.
 
 ## Network configuration
-The NAS handles the networking functionality. The NAS daemon listens to netlink events for Layer 2 and Layer 3 configurations, and programs the NPU. See [Detailed network configuration] for more information.
+The NAS handles the networking functionality. The NAS daemon listens to netlink events for Layer 2 and Layer 3 configurations, and programs the NPU. See [CPS API network configuration] for more information.
 
 ## Layer 2
 NAS-Layer 2 provides the interface to enable core L2 functionality and related protocols. See [Detailed Layer 2] and [Detailed VLAN design] for more information.
