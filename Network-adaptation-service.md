@@ -27,7 +27,7 @@ The NAS daemon integrates standard Linux network APIs with NPU hardware function
 - Applications use tap devices to transmit packets. The packet I/O thread receives the transmitted packet from the Linux IP stack. Based on the source tap device of the packet, the transmitted packet is forwarded to the associated physical port.
 
 ## Network configuration
-The NAS handles the networking functionality. The NAS daemon listens to netlink events for Layer 2 and Layer 3 configurations, and programs the NPU. See [CPS API network configuration] for more information.
+The NAS handles the networking functionality. The NAS daemon listens to netlink events for Layer 2 and Layer 3 configurations, and programs the NPU. See [CPS API network configuration](https://github.com/amybuck/opx-docs/wiki/CPS-API-network-configuration) for more information.
 
 ## Layer 2
 NAS-Layer 2 provides the interface to enable core L2 functionality and related protocols. See [Detailed Layer 2] and [Detailed VLAN design] for more information.
