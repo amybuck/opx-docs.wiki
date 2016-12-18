@@ -4,18 +4,15 @@ The NAS L2 module facilitates the following services:
 
 - Managing the MAC address table
   - Configure the aging time for dynamic FDB entries 
-> - Configure static MAC address 
-> - Clear MAC address table of dynamic/sticky entries (per entry/all/interface/VLAN) 
-> - Provide the contents MAC address table 
-
-#### Handling callback for MAC Learn/Age/Flash notification, maintaining software cache of FDB table 
-
-#### MAC move detection / notification 
-
-#### Layer 2 port security features
-- Configure MAC learning-limit for interfaces (set an upper limit on the number of MAC address can be learned on an interface/VLAN) 
-- Implement the functionality (dynamic/sticky) and facilitate to execute different actions for learning limit violation (station move/no station move) 
-- Recovering from Learning limit and station move violation error state for normal operation
+  - Configure static MAC address 
+  - Clear MAC address table of dynamic/sticky entries (per entry/all/interface/VLAN) 
+  - Provide the contents MAC address table 
+- Handling callback for MAC Learn/Age/Flash notification, maintaining software cache of FDB table 
+- MAC move detection / notification 
+- Layer 2 port security features
+  - Configure MAC learning-limit for interfaces (set an upper limit on the number of MAC address can be learned on an interface/VLAN) 
+  - Implement the functionality (dynamic/sticky) and facilitate to execute different actions for learning limit violation (station move/no station move) 
+  - Recovering from Learning limit and station move violation error state for normal operation
 
 The following shows the module interfaces with netlink message (interface and FDB related) to communicate to the kernel.
 
