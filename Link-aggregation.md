@@ -32,3 +32,33 @@ NAS L2 LAG is part of interface object with sub-interface type (LAG). Transport 
 
 **5**. Received kernel if-index would be converted to npu id, port id to communicate to NDI<—>SAI.
 
+### Add member to LAG interface
+**1**. CPS layer calls NAS-CPS api with interface ifmindex ( CPS key /?/lag/port/`lagId`) to add the interface to Lag _bond0_.
+
+**2**. NAS-CPS API constructs netlink message and send it to kernel to add the member to the LAG interface.
+
+**3**. On successful creation, NAS receives the netlink message as port is added as slave to bond master and mapping is updated in NAS with the port addition.
+
+**4**. SAI `lagId` is retrieved from bond master kernel `ifindex` for the salve added and program into NPU trunk group (SAI API’s are used).
+
+### Delete member to LAG interface
+**1**. When port to be removed from LAG group, CPS API is called with (CPS key /?/lag/port/`lagId`).
+
+**2**. NAS-CPS API constructs netlink message and send it to kernel to delete the member to the LAG interface.
+
+**3**. On successful delete, NAS receives the netlink message as port is deleted as slave to bond master and mapping is updated in NAS with the port deletion.
+
+**4**. SAI `lagId` is retrieved from bond master kernel `ifindex` for the salve deleted and program into NPU trunk group (SAI APIs are used).
+
+### Delete LAG interface
+**1**. When a LAG group is to be deleted, CPS API is called with (CPS key /?/lag/`lagId`).
+
+**2**. NAS-CPS API constructs netlink message and send it to kernel to delete the interface. This ensures all the slave associated to LAG is removed from kernel.
+
+**3**. Notifications received on deletion of LAG group into NAS updates mapping table to remove the bond master and its associated points initialize.
+
+**4**. SAI `lagId` is retrieved from bond master kernel `ifindex` and program NPU to delete the ports from trunk group and its trunk ID (SAI APIs are used).
+
+The following shows the functional flow/interaction of the LAG module from CPS to the SAI.
+
+[insert image]
