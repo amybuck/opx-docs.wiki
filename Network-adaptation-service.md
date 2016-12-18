@@ -30,7 +30,7 @@ The NAS daemon integrates standard Linux network APIs with NPU hardware function
 The NAS handles the networking functionality. The NAS daemon listens to netlink events for Layer 2 and Layer 3 configurations, and programs the NPU. See [CPS API network configuration](https://github.com/amybuck/opx-docs/wiki/CPS-API-network-configuration) for more information.
 
 ## Layer 2
-NAS-Layer 2 provides the interface to enable core L2 functionality and related protocols. See [Detailed Layer 2] and [Detailed VLAN design] for more information.
+NAS-Layer 2 provides the interface to enable core L2 functionality and related protocols. See [Layer 2 Detailed](https://github.com/amybuck/opx-docs/wiki/Layer-2-detailed) and [VLAN design](https://github.com/amybuck/opx-docs/wiki/VLAN-design) for more information.
 
 ## Link aggregation
 LAG (link aggregation) also known as interface bonding, joins multiple physical interfaces together into a virtual interface, known as a bond interface. See [Detailed LAG] for more information.
