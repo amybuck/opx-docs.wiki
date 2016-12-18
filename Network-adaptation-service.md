@@ -36,7 +36,7 @@ NAS-Layer 2 provides the interface to enable core L2 functionality and related p
 LAG (link aggregation) also known as interface bonding, joins multiple physical interfaces together into a virtual interface, known as a bond interface. See [Link aggregation](https://github.com/amybuck/opx-docs/wiki/Link-aggregation) for more information.
 
 ## Link layer discover protocol
-Ethernet switches use LLDP to learn and distribute device information on network links. The information enables the switch to quickly identify a variety of devices, resulting in a LAN that interoperates smoothly and efficiently. See [Detailed LLDP] for more information.
+Ethernet switches use LLDP to learn and distribute device information on network links. The information enables the switch to quickly identify a variety of devices, resulting in a LAN that interoperates smoothly and efficiently. See [LLDP](https://github.com/amybuck/opx-docs/wiki/LLDP) for more information.
 
 ## Media access control
 NAS Layer 2 MAC module handles L2 FDB-related functionality. Its primary responsibilities are to provide FDB related services, port security features requested by the applications. In turn, the NAS L2 MAC module facilitates to program necessary information to the Linux kernel and underlying NPU through the SAI module. 
