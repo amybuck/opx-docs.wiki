@@ -3,7 +3,7 @@ The NAS Layer 2 media access control (MAC) module provides L2 FDB-related servic
 The NAS L2 module facilitates the following services:
 
 - Managing the MAC address table
-> - Configure the aging time for dynamic FDB entries 
+  - Configure the aging time for dynamic FDB entries 
 > - Configure static MAC address 
 > - Clear MAC address table of dynamic/sticky entries (per entry/all/interface/VLAN) 
 > - Provide the contents MAC address table 
