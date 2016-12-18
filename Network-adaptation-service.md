@@ -33,7 +33,7 @@ The NAS handles the networking functionality. The NAS daemon listens to netlink 
 NAS-Layer 2 provides the interface to enable core L2 functionality and related protocols. See [Layer 2](https://github.com/amybuck/opx-docs/wiki/Layer-2) and [VLAN design](https://github.com/amybuck/opx-docs/wiki/VLAN-design) for more information.
 
 ## Link aggregation
-LAG (link aggregation) also known as interface bonding, joins multiple physical interfaces together into a virtual interface, known as a bond interface. See [Detailed LAG] for more information.
+LAG (link aggregation) also known as interface bonding, joins multiple physical interfaces together into a virtual interface, known as a bond interface. See [Link aggregation](https://github.com/amybuck/opx-docs/wiki/Link-aggregation) for more information.
 
 ## Link layer discover protocol
 Ethernet switches use LLDP to learn and distribute device information on network links. The information enables the switch to quickly identify a variety of devices, resulting in a LAN that interoperates smoothly and efficiently. See [Detailed LLDP] for more information.
