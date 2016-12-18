@@ -27,6 +27,7 @@ NAS L2 LAG is part of interface object with sub-interface type (LAG). Transport 
 **4**. Received netlink msg is parsed to call into SAI for creation of lag. SAI would generate `lagId` internally and report to NAS (NAS maintains mapping table between `ifindex` from kernel to SAI `lagId`). The following mapping is stored in NAS dynamically - any member port added or delete are added to List. 
 
 > CPS `lagId` <===> kernel LAG `ifindex` 
+
 > Kernel LAG `ifindex` <===> SAI `lagId` 
 
 **5**. Received kernel if-index would be converted to npu id, port id to communicate to NDI<—>SAI.
