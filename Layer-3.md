@@ -81,4 +81,3 @@ The main function of this thread is to walk through the route database (radix tr
   - Hal-lower-hal APIs for routing has Generic Routing API definitions that each NPU Vendor can use to adhere to our Lower HAL.
 
 - Southbound NDI will interface with Switch Abstraction Layer(SAL) which SAI Implementation based on open source SAI APIs and Vendor SDK.
-
