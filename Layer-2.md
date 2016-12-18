@@ -1,4 +1,6 @@
-NAS-L2 provides the interface to enable core L2 functionality and related protocols. The NAS-L2 features include: 
+NAS-L2 provides the interface to enable core L2 functionality and related protocols. 
+
+## NAS-L2 features
 - Handling MAC address table
 - MAC learning limit
 - VLAN
