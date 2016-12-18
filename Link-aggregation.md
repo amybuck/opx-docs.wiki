@@ -3,7 +3,7 @@ A bond interface can be configured for high availability redundancy or for load 
 The design of NAS module for LAG should consider both Dell networking OS offering and opening offering - there should not be any change in NAS L2 base if LAG feature is exercised via Dell CLI or via Linux utilities. To enable this, both Dell offering and open offering use Link aggregation (bonding) implementation support in Linux Kernel.
 
 ## Compliance to standards
-Link aggregation complies to the IEEE standard [http://standards.ieee.org/findstds/standard/802.1AX-2008.html](http://standards.ieee.org/findstds/standard/802.1AX-2008.html), 802.3ad (prior 2008).
+LAG complies to the IEEE 802.3ad (prior 2008) standard. See [http://standards.ieee.org/findstds/standard/802.1AX-2008.html](http://standards.ieee.org/findstds/standard/802.1AX-2008.html) for more information.
 
 ## Network diagram
 The following shows the top level view for LAG functionality in the NAS layer.
