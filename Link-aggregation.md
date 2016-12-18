@@ -18,12 +18,16 @@ The following shows the top level view for LAG functionality in the NAS layer.
 NAS L2 LAG is part of interface object with sub-interface type (LAG). Transport layer between LAG and other objects in the system would be via CPS layer (CPS functional specification). Events/notifications are sent to other objects using CPS API pub-sub model.
 
 ### Create LAG interface
-**1**. CPS layer calls NAS-CPS api with ( CPS key /?/lag/lagID) and lagId to create ex:- bond0
-**2**. NAS-CPS api would construct netlink message and send it to kernel to create the interface.
-**3**. On successful creation NAS receives the netlink message along with its `ifindex` (NAS maintains mapping table is maintained between CPS `ladId` to kernel LAG`ifindex`).
+**1**. CPS layer calls NAS-CPS API with (CPS key /?/lag/lagID) and lagId to create _bond0_.
+
+**2**. NAS-CPS API constructs netlink message and send it to kernel to create the interface.
+
+**3**. On successful creation, NAS receives the netlink message along with its `ifindex` (NAS maintains mapping table is maintained between CPS `ladId` to kernel LAG`ifindex`).
+
 **4**. Received netlink msg is parsed to call into SAI for creation of lag. SAI would generate `lagId` internally and report to NAS (NAS maintains mapping table between `ifindex` from kernel to SAI `lagId`).
 > CPS `lagId` <===> kernel LAG `ifindex` 
 > Kernel LAG `ifindex` <===> SAI `lagId` 
 This mapping is stored in NAS dynamically, Further any member port added or delete are added to List. 
+
 **5**. Received kernel if-index would be converted to npu id, port id to communicate to NDI<—>SAI.
 
