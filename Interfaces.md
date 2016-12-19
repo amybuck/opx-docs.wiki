@@ -143,4 +143,4 @@ Delete bond interface
 
     $ ip link show | grep bond1
 
-See _Bonding_ on [kernel.org](kernel.org) for more information about how to use Linux bond interfaces, and see [Programming examples](https://github.com/amybuck/opx-docs/wiki/Programming-examples) to learn how to program a bond interface using the CPS API.
+See _Bonding_ on [kernel.org](https://www.kernel.org/) for more information about how to use Linux bond interfaces, and see [Programming examples](https://github.com/amybuck/opx-docs/wiki/Programming-examples) to learn how to program a bond interface using the CPS API.
