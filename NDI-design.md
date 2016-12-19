@@ -1,0 +1,3 @@
+NDI provides a very thin shim layer to NAS feature components for converting NPU ID and port ID into SAI instance and the SAI port ID. NDI creates per NPU database which contains NPU specific information such as NPU vendor type and its platform specific capabilities. 
+
+Many platform specific capabilities are stored in the configuration files which are read and stored in the NDI NPU database during initialization time. NDI subscribes for platform-specific events like SFP/QSFP OIR events or platform events which requires NPU configuration update. NDI will have separate repo and it contains different files containing NDI APIs for each of the feature set.
