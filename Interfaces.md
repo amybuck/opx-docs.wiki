@@ -20,4 +20,35 @@ _vvv_ - Specifies the VLAN ID number (0 to 4095)
 ## Port mapping from NPU to Linux interfaces
 [insert image]
 
+The e101-031-0 interface refers to physical port 31 without a fanout, e101-005-4 identifies fanout port 4 on physical port 5, and e101-001-2 identifies fanout port 2 on physical port 1.
 
+Linux interfaces are created during bootup and represent the physical ports on the NPU in a one-to-one mapping. The internal Linux interfaces allow applications to configure physical port parameters including MTU, port state, and link state. Linux interfaces also provide packet I/O functionality and support applications in control plane transmission (sending and receiving).
+
+## Map CPU port to Linux interface
+The OpenSwitch software creates a dedicated Linux interface that maps to the CPU port. Configure control-plane policy (CoPP) queue rates by specifying npu0 as the port in the QoS CPS API.
+
+## Physical ports
+The status of a physical port is administratively down by default. Each interface has its own MAC address that is reserved and derived from the system MAC address. Use standard Linux commands to configure physical interface parameters.
+
+### Set MTU
+
+    $ ip link set dev e101-002-0 mtu 1400
+
+    $ ip link show e101-002-0
+    17: e101-002-0: <BROADCAST,MULTICAST> mtu 1400 qdisc noop state DOWN mode DEFAULT
+    group default qlen 500
+        link/ether 90:b1:1c:f4:ab:f2 brd ff:ff:ff:ff:ff:ff
+        alias NAS## 0 29
+
+### Show interface parameters
+
+    $ ip addr show e101-001-0
+    16: e101-001-0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default
+    qlen 500
+        link/ether 90:b1:1c:f4:ab:ee brd ff:ff:ff:ff:ff:ff
+        inet 10.1.1.1/24 scope global e101-001-0
+            valid_lft forever preferred_lft forever
+        inet6 2000::1/64 scope global tentative
+            valid_lft forever preferred_lft forever
+
+See [CPS Application
