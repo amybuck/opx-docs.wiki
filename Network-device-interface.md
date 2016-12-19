@@ -6,6 +6,8 @@ The NDI abstracts the NPU accessibility to NAS components and provides uniform i
 - Maintains default platform and vendor specific settings like port configuration and properties. 
 - Interfaces with Other platform components like PAL and physical media drivers for optics related functionality and any other miscellaneous platform based functionality. It also provides interface to PAL and any other modules which needs access to NPU’s environment variable such as NPU temperature sensor reading.
 
+See [NDI design](https://github.com/amybuck/opx-docs/wiki/NDI-design) for more information.
+
 ## NDI vs. SAI
 - NDI is a higher level of abstraction, and uses the SAI API.
 - NDI aggregates and abstracts access to all networking devices (media/optics, FPGA, e.g. BFD functionality). SAI API only implements an SDK abstraction only
