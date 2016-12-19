@@ -1,4 +1,4 @@
-Welcome to the OpenSwitch Base software for Dell platforms project!
+Welcome to the OpenSwitch Base software project!
 
 - [OpenSwitch Base system overview](https://github.com/amybuck/opx-docs/wiki/OpenSwitch-Base-system-overview)
 - [Run-time](https://github.com/amybuck/opx-docs/wiki/NAS-run-time)
