@@ -188,3 +188,51 @@ See [delete_ports_vlan.py](https://github.com/amybuck/opx-docs/wiki/delete_ports
     $ brctl show
     bridge name bridge id STP enabled interfaces
     br100 8000.000000000000 no         e101-002-0
+
+## Delete VLAN using Python
+
+**1**. Import the CPS and CPS object Python library.
+
+    import cps
+    import cps_object
+
+**2**. Create a CPS object.
+
+    cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
+
+**3**. Define the name of the VLAN interface to delete.
+
+    VLAN_IF_NAME='br100'
+    cps_obj.add_attr('if/interfaces/interface/name',VLAN_IF_NAME)
+
+**4**. Associate a delete operation with the CPS object to delete an existing VLAN.
+
+    cps_update = {'change':cps_obj.get(),'operation': 'delete'}
+
+**5**. Add the CPS operation and object pair to a new CPS transaction.
+
+    transaction = cps.transaction([cps_update])
+
+**6**. Verify the return value.
+
+    if not transaction:
+      raise RuntimeError ("Error in deleting Vlan")
+    print "successful"
+
+See [delete_vlan.py](https://github.com/amybuck/opx-docs/wiki/delete_vlan.py) to view the Python application example.
+
+#### Verify VLAN using CPS get
+
+    # cps_get_oid.py dell-base-if-cmn/if/interfaces/interface if/interfaces/interface/type=ianaift:l2vlan
+
+    Key: 1.19.44.2883617.2883612.2883613.
+    dell-base-if-cmn/if/interfaces/interface/if-index = 3
+    dell-if/if/interfaces/interface/phys-address = 90:b1:1c:f4:ab:ed
+    base-if-vlan/if/interfaces/interface/id = 0
+    if/interfaces/interface/name = docker0
+    dell-if/if/interfaces/interface/learning-mode = 1
+    if/interfaces/interface/enabled = 0
+
+#### Verify VLAN deletion using Linux
+
+    $ brctl show br100
