@@ -91,11 +91,11 @@ A port-channel also known as a link aggregation group (LAG) corresponds to a Lin
 
 > **NOTE**: A Linux bond interface must be up before you can add member ports.
 
-### Create bond interface (LAG)
+Create bond interface (LAG)
 
     $ ip link add bond1 type bond mode balance-rr miimon 50
 
-### Bring up bond interface
+Bring up bond interface
 
     $ ip link set dev bond1 up
 
@@ -103,14 +103,44 @@ A port-channel also known as a link aggregation group (LAG) corresponds to a Lin
     50: bond1: <BROADCAST,MULTICAST,MASTER,UP,LOWER_UP> mtu 1500 qdisc noqueue state
     UNKNOWN mode DEFAULT group default
 
-### Add port to bond interface
+Add port to bond interface
 
     $ ip link set e101-010-0 master bond1
 
-### Show bind interface
+Show bind interface
 
     $ ip link show | grep bond1
     12: e101-010-0: <BROADCAST,MULTICAST,SLAVE,UP,LOWER_UP> mtu 1500 qdisc mq master
     bond1 state UP mode DEFAULT group default qlen 500
     50: bond1: <BROADCAST,MULTICAST,MASTER,UP,LOWER_UP> mtu 1500 qdisc noqueue state
     UP mode DEFAULT group default
+
+Configure IP address on bond interface
+
+    $ ip addr add 20.1.1.1/24 dev bond1
+
+    $ ifconfig bond1
+    bond1    Link encap:Ethernet  HWaddr 90:b1:1c:f4:9d:60
+             inet addr:20.1.1.1  Bcast:0.0.0.0  Mask:255.255.255.0
+             inet6 addr: fe80::8480:fcff:fe2f:d93b/64 Scope:Link
+             UP BROADCAST RUNNING MASTER MULTICAST  MTU:1500  Metric:1
+             RX packets:66 errors:0 dropped:1 overruns:0 frame:0
+             TX packets:77 errors:0 dropped:0 overruns:0 carrier:0
+             collisions:0 txqueuelen:0
+             RX bytes:4224 (4.1 KiB)  TX bytes:15648 (15.2 KiB)
+
+Delete port from bond interface
+
+    $ ip link set e101-010-0 nomaster
+
+    $ ip link show | grep bond1
+    49: bond1: <NO-CARRIER,BROADCAST,MULTICAST,MASTER,UP> mtu 1500 qdisc noqueue state
+    DOWN mode DEFAULT group default
+
+Delete bond interface
+
+    $ ip link delete bond1
+
+    $ ip link show | grep bond1
+
+See _Bonding_ on [kernel.org](kernel.org) for more information about how to use Linux bond interfaces, and see [Programming examples](https://github.com/amybuck/opx-docs/wiki/Programming-examples) to learn how to program a bond interface using the CPS API.
