@@ -56,4 +56,5 @@ The fixed part of a key consists of a qualifier (target, observed, real-time), a
 
 | Qualifier | C enum SymbolC enum | String FormSTr | Applicability | Description |
 |------|------|------|------|------|
-| Target | `cps_api_qualifier_TARGET` | target | configurable attribute | Current running configuration |
+| Target | `cps_api_qualifier_TARGET` | target | Configurable attributes | Current running configuration |
+| Observed | `cps_api_qualifier_OBSERVED` | observed | Configurable attributes and hardware status attributes | Configuration applied to hardware components or current status (provided by monitoring service and can be cached) |
