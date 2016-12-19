@@ -1,0 +1,1 @@
+This information describes configuring Layer 2 using Linux commands and includes VLAN bridging, spanning-tree, and link layer discovery protocol (LLDP). You can also write applications that access the CPS API to configure Layer 2.
