@@ -5,7 +5,6 @@ Welcome to the OpenSwitch Base software for Dell platforms project!
 - [Architecture](https://github.com/amybuck/opx-docs/wiki/Base-architecture)
   - [Network adaptation service (NAS)](https://github.com/amybuck/opx-docs/wiki/Network-adaptation-service)
   - [Network device interface (NDI)](https://github.com/amybuck/opx-docs/wiki/Network-device-interface)
-  - [Platform adaptation service (PAS)](https://github.com/amybuck/opx-docs/wiki/Platform-adaptation-service)
   - [Switch abstraction interface (SAI)](https://github.com/amybuck/opx-docs/wiki/Switch-abstraction-interface)
   - [System device interface (SDI)](https://github.com/amybuck/opx-docs/wiki/System-device-interface)
 - [Repositories](https://github.com/amybuck/opx-docs/wiki/NAS-repositories)
