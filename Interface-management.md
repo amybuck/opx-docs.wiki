@@ -20,3 +20,31 @@ This object model provides a list of all front panel ports in the system that ar
 | port | List of hardware ports the front panel contains - ports can be mapped to NAS ports through the physical port model |
 | control-port | Front panel control port - this special port takes any breakout/breakin requests |
 | default-name | Suggested name for the front panel port interfaces |
+
+### Hardware port
+This object model provides a list of all hardware ports in the system - active or not. Review the fanout mode to determine if it is a valid port.
+
+| Name | Description |
+|------------|-------------|
+| unit-id | Chassis for the hardware port |
+| slot-id | Slot ID containing the hardware port |
+| npu-id | NPU ID containing the hardware port |
+| hw-port | Physical port |
+| hw-control-port | Control port (or master hardware port) for this specific hardware port |
+| subport-id | NPU-specific hardware port - generally 0-3 for 4x1 ports |
+| fanout-mode | Current fanout mode of the hardware port |
+
+### Physical port
+This object model p0rovides the control of the actual NPU port.
+
+| Name | Description |
+|------------|-------------|
+| unit-id | Chassis for the physical port |
+| slot-id | Slot ID for the physical port |
+| npu-id | NPU that owns the port |
+| port-id | System assigned port ID |
+| hardware-port-id | Corresponding hardware port |
+| breakout-capabilities | Breakout modes supported by the port |
+| phy-media | Configurable SFP or QSFP that is plugged into the port |
+| loop-back | Loopback mode for the port |
+
