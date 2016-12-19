@@ -21,7 +21,7 @@ Welcome to the OpenSwitch Base project!
 - Quality of service (QoS)
 
 ### Programming
-- Application programming for OpenSwitch
+- Application programming
 - YANG object modeling
 - [YANG model reference](https://github.com/amybuck/opx-docs/wiki/YANG-model-reference)
 - C header generated from YANG model
