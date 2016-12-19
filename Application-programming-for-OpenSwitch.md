@@ -126,11 +126,47 @@ When an application publishes an event, subscriber applications receive the even
 The object key for the object is {`target, base-ip, ipv4, address`}, and the qualifier (in this case `target`) is always a mandatory part of the key.
 
 Any application that subscribes for objects that match any of the following keys receives the event:
-- Key 1: {`target, base-ip`} — Receives all events for objects under base-ip
-- Key 2: {`target, base-ip,ipv4`} — Receives all events for objects under ipv4
-- Key 3: {`target, base-ip,ipv4,address`} — Receives all IPv4 address objects
+- Key 1: `{target, base-ip}` — Receives all events for objects under base-ip
+- Key 2: `{target, base-ip,ipv4}` — Receives all events for objects under ipv4
+- Key 3: `{target, base-ip,ipv4,address}` — Receives all IPv4 address objects
 
 Multiple applications can subscribe for events that match a specified key.
 
 The CPS infrastructure generates events for library-specific conditions, generates events when new object owners (server applications) register with the library, or when objects de-register from the library. The object key contains the `cps_api_qualifier_REGISTRATION` qualifier, and the object key for the registration or de-registration event. The key also indicates if the event represents a new object registration or a de-registration.
 
+## Operations
+The CPS infrastructure supports database-like requests to create, update, delete, and retrieve one or more objects in a single operation. The API defines get and transaction functionality, and also defines an action operation to allow applications to perform certain functions without affecting object states.
+
+### get requests
+get requests operate on lists of keys or an object filter that specify the keys of objects to retrieve. An object filter can specify an instance or a range of objects, and block requests that are not within the instance or range of objects. When a get operation completes, the client application receives the list of retrieved objects or an error code if there is a failure.
+
+## Transactions
+Transactions are required for create, delete and set operations, while the API provides functions to start, commit, and abort transactions. An application must start a transaction, and add operations (create, delete, set or action) and their associated objects to the transaction. A transaction must be committed to complete.
+
+Operations on the objects added to a transaction are not necessarily executed in the order they are specified in the transaction code. The transactions requested by an application thread are always executed in order.
+
+When a transaction is committed, the CPS infrastructure sends all transaction operations to their appropriate handlers, and the result of the request is returned. For a result to be returned, the transaction must be valid and all operations must be received by the registered applications. Transactions allow any create, set or delete operation associated with the transaction to be completed, allowing future CPS calls to use the object data from the commit.
+
+Although it is not necessary for all functions in the transaction to complete, it is necessary that all operations in the transaction are accepted by the registered applications and scheduled for processing. For example, if you add 100,000 routes in a transaction, the result of the commit request is:
+- All 100,000 route objects are valid to be created
+- Application that creates the route objects completes the request
+
+## Blocking
+The CPS infrastructure is middleware that facilitates communication between components. The blocking nature of any transaction or its duration is not determined by the CPS infrastructure, but by the implementation of applications registered to use the requested operations (object owners).
+
+## API functions
+The CPS API provides functions for:
+- Initialization of the CPS in the context of the calling process
+- Key management
+- Object handling
+- Object attribute handling
+- Event handling
+- Operations
+
+## Object model representation
+OpenSwitch uses the YANG object model, which is converted to C object-model header files for the CPS object library. Other modeling languages can also be used, provided that a suitable parser and header file generation tool are developed. See [YANG object modeling](https://github.com/amybuck/opx-docs/wiki/YANG-object-modeling) for complete information.
+
+## API language support
+CPS provides C/C++ and Python application programming interfaces.
+
+The transaction commit function returns a success or a failure code — if a transaction commit fails, the entire transaction fails. The CPS infrastructure automatically calls the rollback functions provided by the server applications. It is the responsibility of the server applications (object-owner applications) to rollback any incremental changes that have already been performed as part of the transaction.
