@@ -14,17 +14,17 @@
 | `dell-base-if.yang` | Interfaces |
 | `dell-base-interface-common.yang` | Common interface definitions |
 | `dell-base-ip.yang` | IP addressing |
-| `dell-base-l2-mac.yang` | Layer 2 media access control (MAC) |
+| `dell-base-l2-mac.yang` | Layer 2 media access control (MAC) addressing |
 | `dell-base-media.yang` | |
-| `dell-base-mirror.yang` | Monitoring (mirroring) |
+| `dell-base-mirror.yang` | Port monitoring (mirroring) |
 | `dell-base-neighbor.yang` | |
 | `dell-base-packet.yang` | |
 | `dell-base-pas.yang` | Platform adaptation service (PAS)|
 | `dell-base-platform-common.yang` | Common platform definitions |
 | `dell-base-qos.yang` | Quality of service (QoS) |
-| `dell-base-routing.yang` | Routing |
+| `dell-base-routing.yang` | Routing protocol |
 | `dell-base-sflow.yang` | sFlow |
 | `dell-base-stg.yang` | |
-| `dell-base-switch-element.yang` | |
+| `dell-base-switch-element.yang` | Global configuration parameters (NPU) |
 | `dell-base-udf.yang` | |
 | `dell-interface.yang` | |
