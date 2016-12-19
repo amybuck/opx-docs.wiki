@@ -36,3 +36,5 @@ Welcome to the OpenSwitch Base software for Dell platforms project!
 ### Contributing
 - [Contributing to OpenSwitch Base](https://github.com/amybuck/opx-docs/wiki/Contributing-to-Base)
 - [Reporting bugs](https://github.com/amybuck/opx-docs/wiki/Reporting-bugs)
+
+For general information about OpenSwitch project, see [openswitch.net](http://www.openswitch.net).
