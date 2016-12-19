@@ -93,3 +93,8 @@ See [create_acl.py](https://github.com/amybuck/opx-docs/wiki/create_acl.py) to v
     base-acl/table/npu-id-list = 0 base-acl/table/stage = 1
     base-acl/table/priority = 99
     base-acl/table/allowed-match-fields = 3,6,9,21 base-acl/table/id = 2
+
+## Create ACL entry using Python
+An ACL entry is a rule that consists of a set of filters that define packets to be matched, and a set of actions to be performed on the matched packets.
+
+
