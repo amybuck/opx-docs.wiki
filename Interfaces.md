@@ -51,4 +51,38 @@ The status of a physical port is administratively down by default. Each interfac
         inet6 2000::1/64 scope global tentative
             valid_lft forever preferred_lft forever
 
-See [CPS Application
+See [Programming examples](https://github.com/amybuck/opx-docs/wiki/Programming-examples) to learn how to program physical port configuration using the CPS API.
+
+## Fan-out (4x10G) interfaces
+Using a breakout cable, you can split a 40GbE physical port into four (quad) 10GbE SFP+ ports — only if supported by the NPU. Each 4x10G port is represented by a Linux interface with a fan-out field in the interface name that identifies the 4x10G port.
+
+Use the `base-config-fanout` command to fan-out a 40GbE port (true), or disable the port configuration (false), and return the physical port to 40G operation.
+
+    base-config-fanout <Linux-interface> [true | false]
+
+Example
+
+    $ base-config-fanout e101-005-0 true
+    Key: 1.20.1310766.1310754.1310755.1310756.1310757.
+    base-port/physical/unit-id = 0
+    base-port/physical/phy-media = 1
+    base-port/physical/front-panel-number = 0
+    base-port/physical/loopback = 0
+    base-port/physical/hardware-port-id = 45
+    base-port/physical/npu-id = 0
+    base-port/physical/fanout-mode = 4
+    base-port/physical/breakout-capabilities  =  4,2
+    base-port/physical/port-id = 45
+    base-port/physical/slot-id = 0
+
+    Deleting.. e101-005-0
+    Completed...
+
+    Creating interface e101-005-1
+
+    Creating interface e101-005-2
+    Creating interface e101-005-3
+    Creating interface e101-005-4
+
+    Successfully created interfaces...
+
