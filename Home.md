@@ -15,11 +15,11 @@ Welcome to the OpenSwitch Base software for Dell platforms project!
 ### Network configuration
 - [CPS API network configuration](https://github.com/amybuck/opx-docs/wiki/CPS-API-network-configuration)
 - [Interfaces](https://github.com/amybuck/opx-docs/wiki/Interfaces)
-- Layer 2
-- Layer 3
-- Monitoring
-- Access control lists (ACLs)
-- Quality of service (QoS)
+- [Layer 2](https://github.com/amybuck/opx-docs/wiki/Layer-2)
+- [Layer 3](https://github.com/amybuck/opx-docs/wiki/Layer-3)
+- [Monitoring](https://github.com/amybuck/opx-docs/wiki/Monitoring)
+- [Access control lists (ACLs)](https://github.com/amybuck/opx-docs/wiki/Access-control-lists)
+- [Quality of service (QoS)](https://github.com/amybuck/opx-docs/wiki/Quality-of-service)
 
 ### Programming
 - Application programming
