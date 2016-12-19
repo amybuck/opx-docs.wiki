@@ -28,3 +28,5 @@
 | `dell-base-switch-element.yang` | Global configuration parameters (NPU) |
 | `dell-base-udf.yang` | |
 | `dell-interface.yang` | |
+
+(c) 2017 Dell
