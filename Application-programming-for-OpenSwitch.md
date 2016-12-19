@@ -106,3 +106,31 @@ Attribute type support:
 - uint64_t
 - char []
 - Attributes that contain other attributes
+
+### Object attributes
+Object attributes are identified by a 64-bit ID tag (attribute identifier) and represented using a type, length, value (TLV) format. The value consists of a sequence of octets.
+
+When an attribute contains a zero-terminated string, the terminating octet must be included in the length field. For example, the total length of the string “Dell” must be set to 5 to include the zero terminating octet.
+
+> **NOTE**: The Python implementation automatically adds a zero octet to all string values, while the C/C++ implementation does not. You must take into account the zero-terminating octet when you use a C/C++ application to set the length of an attribute.
+
+## Publish/subscribe
+The CPS infrastructure provides a subscription mechanism for receiving and publishing object events. An application registers to receive objects using an object key — the key identifies a set of objects in an object category.
+
+An application can register for:
+- All events for a given object category
+- All events for an object name
+
+When an application publishes an event, subscriber applications receive the event if they have registered a key that has a prefix match with the key associated to the published object. For example, if you publish a target IPv4 address object that has the base-ip/ipv4/address hierarchy.
+
+The object key for the object is {`target, base-ip, ipv4, address`}, and the qualifier (in this case `target`) is always a mandatory part of the key.
+
+Any application that subscribes for objects that match any of the following keys receives the event:
+- Key 1: {`target, base-ip`} — Receives all events for objects under base-ip
+- Key 2: {`target, base-ip,ipv4`} — Receives all events for objects under ipv4
+- Key 3: {`target, base-ip,ipv4,address`} — Receives all IPv4 address objects
+
+Multiple applications can subscribe for events that match a specified key.
+
+The CPS infrastructure generates events for library-specific conditions, generates events when new object owners (server applications) register with the library, or when objects de-register from the library. The object key contains the `cps_api_qualifier_REGISTRATION` qualifier, and the object key for the registration or de-registration event. The key also indicates if the event represents a new object registration or a de-registration.
+
