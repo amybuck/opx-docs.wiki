@@ -61,7 +61,7 @@ NAS L2 STG is also responsible for receiving netlink events from kernel to provi
 ## Layer 3
 The NAS-routing subsystem consists of the core functionality of Layer 3 routing and forwarding information base (FIB) and maintains a consolidated view of best routes and its adjacency database received from Linux kernel routing table (KFIB), or an external RTM via CPS interface. 
 
-NAS-routing assists in programming the correct L3 routes and dependent resolved L3 next-hops and its adjacency information into related L3 routing tables in the NPUs for Layer 3 forwarding information. See [Layer 3](https://github.com/amybuck/opx-docs/wiki/Layer-3) for more information.
+NAS-routing assists in programming the correct L3 routes and dependent resolved L3 next-hops and its adjacency information into related L3 routing tables in the NPUs for Layer 3 forwarding information. See [NAS-L3](https://github.com/amybuck/opx-docs/wiki/NAS-L3) for more information.
 
 ## Interface management
 Linux interfaces are created during bootup and represent the physical ports on the NPU in a one-to-one mapping. The internal Linux interfaces allow applications to configure physical port parameters including MTU, port state, and link state. Linux interfaces also provide packet I/O functionality and support applications in control plane transmission (sending and receiving). See [Interface management](https://github.com/amybuck/opx-docs/wiki/Interface-management) for more information.
