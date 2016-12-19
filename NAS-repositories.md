@@ -35,9 +35,9 @@ This information provides a list of all OpenSwitch Base repositories which are m
 | opx-sai-bcm | Broadcom specific module of SAI (binary only) |
 | opx-sai-common | Common code used for the SAI implementation |
 | opx-sai-common-utilities | Common utilities used for the SAI implementation |
-| opx-sai-vm | SAI Implementation for the OpenSwitch simulator/virtual machine |
+| opx-sai-vm | SAI implementation for the OpenSwitch simulator/virtual machine |
 | opx-sdi-api | SDI API function definitions — implemented by the SDI system module |
 | opx-sdi-device-drivers | Low-level system device drivers |
 | opx-sdi-framework | Middleware module — mediation between SDI higher level implementation and device drivers |
 | opx-sdi-sys | High-level SDI device aggregation functionality |
-| opx-sdi-sys-vm | SDI Implementation for the OpenSwitch simulator/virtual machine |
+| opx-sdi-sys-vm | SDI implementation for the OpenSwitch simulator/virtual machine |
