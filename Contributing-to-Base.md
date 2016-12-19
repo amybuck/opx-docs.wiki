@@ -32,4 +32,4 @@ For example:
 * Use a pull request to do code review
 * Use issues to keep track of what is going on
 
-For more information on contributing to the OpenSwitch project, see [Contributor Onboarding](http://governance.openswitch.net/governance/contributor-onboarding.html#contributing)
+For more information on contributing to the OpenSwitch project, see [Contributor Onboarding](http://governance.openswitch.net/governance/contributor-onboarding.html#contributing).
