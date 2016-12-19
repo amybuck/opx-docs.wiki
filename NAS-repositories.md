@@ -11,6 +11,7 @@ This information provides a list of all OpenSwitch Base repositories which are m
 | opx-db-sql | SQL database implementation |
 | opx-dell-buildimage | Tools to build standard ONIE NOS images |
 | opx-dell-linux-kernel | Configuration file used to build the SONiC image — no changes made to the source files |
+| opx-docs | OpenSwitch Base documentation |
 | opx-logging | Log functions — syslog |
 | opx-nas-acl | ACL implementation |
 | opx-nas-common | Common utilities used by NAS modules |
