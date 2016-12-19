@@ -3,7 +3,7 @@ This information describes how to create and manage physical and virtual interfa
 To manage interfaces, applications access physical and virtual ports using the Linux interfaces to which they are mapped. OpenSwitch allocates an `ifindex` (interface index) for each Linux interface. The `ifindex` value is used in CPS APIs to refer to a Linux interface.
 
 ## Map physical ports to Linux interfaces
-Each physical port is mapped to an internal Linux interface - **eNSS-PPP-F.vvv***.
+Each physical port is mapped to an internal Linux interface - _eNSS-PPP-F.vvv_.
 
 **e** - Specifies an Ethernet port
 
