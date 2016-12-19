@@ -86,3 +86,31 @@ Example
 
     Successfully created interfaces...
 
+## Port-channel (LAG) bond interfaces
+A port-channel also known as a link aggregation group (LAG) corresponds to a Linux bond interface, which aggregates multiple physical interfaces into one virtual interface for load-balancing and link failovers. A LAG and a bond interface both refer to a LAG. The term LAG refers to an NPU configuration, while the term bond interface refers to a Linux configuration.
+
+> **NOTE**: A Linux bond interface must be up before you can add member ports.
+
+### Create bond interface (LAG)
+
+    $ ip link add bond1 type bond mode balance-rr miimon 50
+
+### Bring up bond interface
+
+    $ ip link set dev bond1 up
+
+    $ ip link show|grep bond1
+    50: bond1: <BROADCAST,MULTICAST,MASTER,UP,LOWER_UP> mtu 1500 qdisc noqueue state
+    UNKNOWN mode DEFAULT group default
+
+### Add port to bond interface
+
+    $ ip link set e101-010-0 master bond1
+
+### Show bind interface
+
+    $ ip link show | grep bond1
+    12: e101-010-0: <BROADCAST,MULTICAST,SLAVE,UP,LOWER_UP> mtu 1500 qdisc mq master
+    bond1 state UP mode DEFAULT group default qlen 500
+    50: bond1: <BROADCAST,MULTICAST,MASTER,UP,LOWER_UP> mtu 1500 qdisc noqueue state
+    UP mode DEFAULT group default
