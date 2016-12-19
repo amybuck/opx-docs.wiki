@@ -55,5 +55,5 @@ A key has two components:
 The fixed part of a key consists of a qualifier (target, observed, real-time), and attribute identifiers that describe the object name and hierarchy.
 
 | Qualifier | C enum SymbolC enum | String FormSTr | Applicability | Description |
-|------||------||------||------||------|
+|------|------|------|------|------|
 | Target | `cps_api_qualifier_TARGET` | target | configurable attribute | Current running configuration |
