@@ -15,3 +15,8 @@ This object model provides a list of all front panel ports in the system that ar
 |------------|-------------|
 | unit-id | Chassis that contains the front panel port information |
 | slot-id | Contains the hardware port ID |
+| front-panel-port | Front panel port number |
+| media-id | PAS media ID for the interface - can be used to query the PAS to retrieve port information |
+| port | List of hardware ports the front panel contains - ports can be mapped to NAS ports through the physical port model |
+| control-port | Front panel control port - this special port takes any breakout/breakin requests |
+| default-name | Suggested name for the front panel port interfaces |
