@@ -1,0 +1,7 @@
+The NDI abstracts the NPU accessibility to NAS components and provides uniform interface towards NPU irrespective of whether it is local or remote. It also maintains platforms specific details. The NDI layer is the part of NAS which is responsible for instantiating and providing interface to the NPU via SAI. 
+
+## Main functionality provided by NDI Layer
+- Initialization of SAI instances. NDI maintains NDI NPU database for each NPU present in the system or line card running base package. A SAI instance is created for each NPU and linked with NDI NPU databasxe. 
+- Provides mapping between NPU ID/port ID to SAI instance. Each NAS feature component needs to implement the corresponding southbound `ndi_xxx`() APIs. `ndi_xxx`() maps to SAI APIs stored in the NDI NPU database. It is recommended to have one to one mapping between each `ndi_xxx`() with SAI API but it is permissible to have `ndi_xxx`() calling multiple SAI APIs to improve readability and reduce overhead.
+- Maintains default platform and vendor specific settings like port configuration and properties. 
+- Interfaces with Other platform components like PAL and physical media drivers for optics related functionality and any other miscellaneous platform based functionality. It also provides interface to PAL and any other modules which needs access to NPU’s environment variable such as NPU temperature sensor reading.
