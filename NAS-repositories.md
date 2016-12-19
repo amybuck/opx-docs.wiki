@@ -8,6 +8,7 @@ This information provides a list of all OpenSwitch Base repositories which are m
 | opx-bcm-lkm | Broadcom loadable kernel module (LKM) |
 | opx-build-tools | Tools to build OpenSwitch images |
 | opx-common-utils | Common utilities and OS wrapper |
+| opx-cps | CPS object library |
 | opx-db-sql | SQL database implementation |
 | opx-dell-buildimage | Tools to build standard ONIE NOS images |
 | opx-dell-linux-kernel | Configuration file used to build the OpenSwitch image — no changes made to the source files |
