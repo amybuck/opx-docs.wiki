@@ -9,7 +9,7 @@ Welcome to the OpenSwitch Base project!
 - [Install Base on Dell S6000-ON platform](https://github.com/amybuck/opx-docs/wiki/Install-Base-on-Dell-S6000-ON-platform)
 - [Build ONIE NOS installer image](https://github.com/amybuck/opx-docs/wiki/Build-ONIE-NOS-installer-image)
 - [Operations and commands](https://github.com/amybuck/opx-docs/wiki/Operation-and-commands)
-- [Build OpenSwitch Base]
+- Build OpenSwitch Base
 
 ### Network configuration
 - CPS API network configuration
