@@ -91,11 +91,11 @@ A port-channel also known as a link aggregation group (LAG) corresponds to a Lin
 
 > **NOTE**: A Linux bond interface must be up before you can add member ports.
 
-Create bond interface (LAG)
+#### Create bond interface (LAG)
 
     $ ip link add bond1 type bond mode balance-rr miimon 50
 
-Bring up bond interface
+#### Bring up bond interface
 
     $ ip link set dev bond1 up
 
@@ -103,11 +103,11 @@ Bring up bond interface
     50: bond1: <BROADCAST,MULTICAST,MASTER,UP,LOWER_UP> mtu 1500 qdisc noqueue state
     UNKNOWN mode DEFAULT group default
 
-Add port to bond interface
+#### Add port to bond interface
 
     $ ip link set e101-010-0 master bond1
 
-Show bind interface
+#### Show bind interface
 
     $ ip link show | grep bond1
     12: e101-010-0: <BROADCAST,MULTICAST,SLAVE,UP,LOWER_UP> mtu 1500 qdisc mq master
@@ -115,7 +115,7 @@ Show bind interface
     50: bond1: <BROADCAST,MULTICAST,MASTER,UP,LOWER_UP> mtu 1500 qdisc noqueue state
     UP mode DEFAULT group default
 
-Configure IP address on bond interface
+#### Configure IP address on bond interface
 
     $ ip addr add 20.1.1.1/24 dev bond1
 
@@ -129,7 +129,7 @@ Configure IP address on bond interface
              collisions:0 txqueuelen:0
              RX bytes:4224 (4.1 KiB)  TX bytes:15648 (15.2 KiB)
 
-Delete port from bond interface
+#### Delete port from bond interface
 
     $ ip link set e101-010-0 nomaster
 
@@ -137,7 +137,7 @@ Delete port from bond interface
     49: bond1: <NO-CARRIER,BROADCAST,MULTICAST,MASTER,UP> mtu 1500 qdisc noqueue state
     DOWN mode DEFAULT group default
 
-Delete bond interface
+#### Delete bond interface
 
     $ ip link delete bond1
 
@@ -150,7 +150,7 @@ Virtual LANs (VLANs) define broadcast domains in a Layer 2 network. Each VLAN is
 
 The bridge interface is operationally up when at least one of its member interfaces is up. You can assign IP addresses to multiple bridge interfaces to create an inter-VLAN routing domain.
 
-Configure IP address on bridge interface
+#### Configure IP address on bridge interface
 
     $ brctl show
     bridge name     bridge id               STP enabled     interfaces
