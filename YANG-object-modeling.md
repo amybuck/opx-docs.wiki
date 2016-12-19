@@ -10,7 +10,7 @@ Using YANG-modeled data, the SONiC object library YANG parser generates:
   - Type definitions extracted from the model
   - Enumerations found in the model
   - Enumeration of any YANG container or properties (leaf, leaf-list, container, list, and so on) found in the model
-- Python C extension library containing CPS object metadata and YANG name-to-SONiC object library ID mapping information
+- Python C extension library containing CPS object metadata and YANG name-to-OpenSwitch object library ID mapping information
 
 In a C/C++ application, include the generated C header to use the object key and attribute identifiers to create or delete objects and set values for each attribute. In a Python application, use the YANG module, and object and attribute names directly. The SONiC object library Python engine automatically uses the extension library to derive the corresponding identifiers for these names.
 
@@ -21,3 +21,14 @@ Python values present in the top-level dictionary:
 | data | Python dictionary containing the actual values of an object. Each element in the dictionary is a key-value pair, where the key is an attribute name and the value is a byte array or another dictionary. Depending on the object, the data dictionary may contain other dictionaries and a CPS key_data attribute that contains the instance keys for the object. |
 | key | String that indicates the CPS key as a string or an alias |
 | operation | Indicates whether an object is related to a set, delete, create, or action transaction (used when events are received). |
+
+## Object dictionary support
+The object dictionary APIs access metadata for each YANG model. The dictionary contains the following items for each YANG class or attribute:
+
+- Static key of the element (including the elements hierarchy)
+- Type of element
+- Documentation associated with the element
+- Model type (attribute, attribute-list, or object)
+- Unique attribute identifier
+
+>**NOTE**: You can access the CPS dictionary in both C/C++ and Python.
