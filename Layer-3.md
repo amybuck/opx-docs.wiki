@@ -87,10 +87,13 @@ OpenSwitch uses ARP and Neighbor table entries to resolve adjacencies by using t
 #### Ping IPv6 neighbor
 
     $ ping6 3::3 
-    PING 3::3(3::3) 56 data bytes 64 bytes from 3::3: icmp_seq=1 ttl=64 time=1.74 ms
+    PING 3::3(3::3) 56 data bytes 
+    64 bytes from 3::3: icmp_seq=1 ttl=64 time=1.74 ms
 
     $ tcpdump -i e101-003-0 
-    tcpdump: verbose output suppressed, use -v or -vv for full protocol decode listening on e101-003-0, link-type EN10MB (Ethernet), capture size 262144 bytes 04:30:17.053115 IP6 3::1 > 3::3: ICMP6, echo request, seq 8, length 64
+    tcpdump: verbose output suppressed, use -v or -vv for full protocol decode 
+    listening on e101-003-0, link-type EN10MB (Ethernet), capture size 262144 bytes 
+    04:30:17.053115 IP6 3::1 > 3::3: ICMP6, echo request, seq 8, length 64
 
 ## Equal cost multi-path (ECMP)
 
