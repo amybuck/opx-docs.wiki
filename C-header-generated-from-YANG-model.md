@@ -6,12 +6,14 @@ The YANG model has two top-level containers:
 
 The OpenSwitch object library YANG parser generates the C header for this YANG model. The header includes the C definitions for the YANG entities:
 
-- Category for the YANG model
+- Category for the YANG model:
   - `cps_api_obj_CAT_BASE_SFLOW`
-- Subcategory for each YANG container
+
+- Subcategory for each YANG container:
   - `BASE_SFLOW_ENTRY_OBJ`
   - `BASE_SFLOW_SOCKET_ADDRESS_OBJ`
-- Attribute IDs for each property in each YANG container
+
+- Attribute IDs for each property in each YANG container:
   - `BASE_SFLOW_ENTRY_IFINDEX`
   - `BASE_SFLOW_ENTRY_DIRECTION`
 
