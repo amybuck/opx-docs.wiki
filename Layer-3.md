@@ -96,4 +96,17 @@ OpenSwitch uses ARP and Neighbor table entries to resolve adjacencies by using t
     04:30:17.053115 IP6 3::1 > 3::3: ICMP6, echo request, seq 8, length 64
 
 ## Equal cost multi-path (ECMP)
+The Linux networking stack supports ECMP by adding multiple next-hops to the route.
 
+#### Configure ECMP route
+
+    $ ip route add 40.40.40.0/24 nexthop via 3.3.3.6 nexthop via 4.4.4.7
+
+    $ ip route show
+    default dev eth0  scope link
+    3.3.3.0/24 dev e101-003-0  proto kernel  scope link  src 3.3.3.1
+    40.40.40.0/24
+           nexthop via 3.3.3.6  dev e101-003-0 weight 1
+           nexthop via 4.4.4.7  dev e101-004-0 weight 1
+
+> **NOTE**: The Linux kernel provides limited support for IPv6 multi-path routing.
