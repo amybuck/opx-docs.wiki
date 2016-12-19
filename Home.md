@@ -5,7 +5,7 @@ Welcome to the OpenSwitch Base software for Dell platforms project!
 - [Architecture](https://github.com/amybuck/opx-docs/wiki/Base-architecture)
   - [Network adaptation service (NAS)](https://github.com/amybuck/opx-docs/wiki/Network-adaptation-service)
   - [Network device interface (NDI)](https://github.com/amybuck/opx-docs/wiki/Network-device-interface)
-- [Repositories](https://github.com/amybuck/opx-docs/wiki/NAS-repositories)
+- [Repositories](https://github.com/amybuck/opx-docs/wiki/Repositories)
 - [Hardware virtualization](https://github.com/amybuck/opx-docs/wiki/Hardware-virtualization)
 - [Install Base on Dell S6000-ON platform](https://github.com/amybuck/opx-docs/wiki/Install-Base-on-Dell-S6000-ON-platform)
 - [Build ONIE NOS installer image](https://github.com/amybuck/opx-docs/wiki/Build-ONIE-NOS-installer-image)
