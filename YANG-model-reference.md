@@ -1,29 +1,29 @@
 | YANG model | Description |
 |-----------|-----------|
-| `dell-base-acl.yang` | |
-| `dell-base-common. yang` | |
-| `dell-base-env-tempctl.yang` | |
-| `dell-base-etl-common.yang` | |
+| `dell-base-acl.yang` | Access control lists (ACLs) |
+| `dell-base-common.yang` | Common definitions |
+| `dell-base-env-tempctl.yang` | Temperature control (TC) |
+| `dell-base-etl-common.yang` | Common ETL definitions |
 | `dell-base-etl.yang` | |
 | `dell-base-hash.yang` | |
-| `dell-base-if-lag.yang` | |
-| `dell-base-if-linux.yang` | |
-| `dell-base-if-mgmt.yang` | |
-| `dell-base-if-phy.yang` | |
-| `dell-base-if-vlan.yang` | |
-| `dell-base-if.yang` | |
-| `dell-base-interface-common.yang` | |
-| `dell-base-ip.yang` | |
-| `dell-base-l2-mac.yang` | |
+| `dell-base-if-lag.yang` | Port-channel interfaces (LAGs) |
+| `dell-base-if-linux.yang` | Linux interfaces |
+| `dell-base-if-mgmt.yang` | Management interface |
+| `dell-base-if-phy.yang` | Layer 1 (PHY) interfaces |
+| `dell-base-if-vlan.yang` | VLAN interfaces |
+| `dell-base-if.yang` | Interfaces |
+| `dell-base-interface-common.yang` | Common interface definitions |
+| `dell-base-ip.yang` | IP addressing |
+| `dell-base-l2-mac.yang` | Layer 2 media access control (MAC) |
 | `dell-base-media.yang` | |
-| `dell-base-mirror.yang` | |
+| `dell-base-mirror.yang` | Monitoring (mirroring) |
 | `dell-base-neighbor.yang` | |
 | `dell-base-packet.yang` | |
-| `dell-base-pas.yang` | |
-| `dell-base-platform-common.yang` | |
-| `dell-base-qos.yang` | |
-| `dell-base-routing.yang` | |
-| `dell-base-sflow.yang` | |
+| `dell-base-pas.yang` | Platform adaptation service (PAS)|
+| `dell-base-platform-common.yang` | Common platform definitions |
+| `dell-base-qos.yang` | Quality of service (QoS) |
+| `dell-base-routing.yang` | Routing |
+| `dell-base-sflow.yang` | sFlow |
 | `dell-base-stg.yang` | |
 | `dell-base-switch-element.yang` | |
 | `dell-base-udf.yang` | |
