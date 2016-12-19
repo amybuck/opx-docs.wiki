@@ -22,7 +22,7 @@
 ### Programming
 - Application programming for OpenSwitch
 - YANG object modeling
-- YANG model reference
+- [YANG model reference](https://github.com/amybuck/opx-docs/wiki/YANG-model-reference)
 - C header generated from YANG model
 - Programming examples
 - CPS application templates
