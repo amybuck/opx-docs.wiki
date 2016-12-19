@@ -63,3 +63,46 @@ The fixed part of a key consists of a qualifier (target, observed, real-time), a
 | Proposed | `cps_api_qualifier_PROPOSED` | proposed | Not applicable | Reserved |
 
 Keys can be represented in binary form (byte arrays) or string form. Use a string form (name alias) to represent a key in scripting. For example, a numerical representation (entered as a string) of a key is 1.34.2228241.2228246.2228236 — the corresponding name alias is `target/base-ip/ipv4/vrf-id/ifindex`.
+
+### Optional key component
+The optional (dynamic) component of a key consists of a series of attribute values stored in the object itself. This key component is created by adding the relevant attributes to the object.
+
+### Build key
+Use the `cps_api_key_from_attr_with_qual` function to create a key by specifying the object name and qualifier:
+
+    cps_api_key_from_attr_with_qual(cps_api_object_key(the_object), object_name, cps_api_qualifier_TARGET);
+
+This function looks up the dynamic portion of the key, and copies it into the key using the qualifier target. To add the dynamic portion of the key, add attributes using the standard object attribute function.
+
+##  Qualifiers
+A qualifier provides the type of object data to retrieve or act on, and qualifiers are provided as part of the key. The TC example shows a client application specifies the target qualifier in the key of the fan object used to set the fan speed. This qualifier tells the PAS application to apply the specified speed to the fan (hardware) device. Applications can only use the target qualifier for create or set operations.
+
+An application can use any supported qualifier in a get operation:
+
+- target qualifier — Server application (object owner) returns the values of attributes previously specified in a set operation.
+- observed qualifier — Server application (object owner) returns the values of the attributes already successfully applied to hardware entities (for user configurable attributes), or the last retrieved hardware status information values.
+- real-time qualifier — Server application (object owner) reads the current status of the hardware entity to return the value of a requested attribute.
+
+### Observed vs. real-time qualifiers
+The TC example shows when an application uses the observed qualifier to a get operation on the temperature sensor object — the PAS returns the last value read from the sensor (cached value). 
+
+When the real-time qualifier is used, the PAS reads the current value of the sensor and returns the current — instead of the cached value. Using real-time instead of observed qualifiers produces different results when the server application maintains cached values. If the application always reads the current hardware status when it uses a get operation, the results are identical.
+
+### Target vs. observed qualifiers
+When an application retreives an attribute value after a set operation, target and observed qualifiers may produce different results. The TC example shows a set operation to change the fan speed that uses a target qualifier. Because it takes a few seconds for the fan speed to reach the specified value, an immediate get operation using an observed qualifier may return a fan speed value different from a get operation that uses a target qualifier for the fan object key.
+
+## Objects
+Objects and object lists are the primitives used in the CPS infrastructure. An object consists of a key (which uniquely identifies the object) and zero or more object attributes.
+
+Object properties:
+- Contains a variable number of attributes
+- Can embed other objects
+- Can be easily serialized (can be written to, and read from, a persistent or temporary storage device)
+
+Attribute type support:
+- uint8_t
+- uint16_t
+- uint32_t
+- uint64_t
+- char []
+- Attributes that contain other attributes
