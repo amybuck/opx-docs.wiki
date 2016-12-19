@@ -1,3 +1,4 @@
+| YANG model | Description |
 |-----------|-----------|
 | `dell-base-acl.yang` | Access control lists (ACLs) |
 | `dell-base-common.yang` | Common definitions |
