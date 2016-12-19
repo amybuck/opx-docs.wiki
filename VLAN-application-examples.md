@@ -8,7 +8,7 @@
 
 **2**. Create a CPS object.
 
-   cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
+    cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
 **3**. Define the VLAN ID.
 
