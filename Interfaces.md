@@ -5,17 +5,17 @@ To manage interfaces, applications access physical and virtual ports using the L
 ## Map physical ports to Linux interfaces
 Each physical port is mapped to an internal Linux interface - _eNSS-PPP-F.vvv_.
 
-**e** - Specifies an Ethernet port
+_e_ - Specifies an Ethernet port
 
-**N** - Specifies the node ID (always set to 1)
+_N_ - Specifies the node ID (always set to 1)
 
-**SS** - Specifies the slot number (always set to 1)
+_SS_ - Specifies the slot number (always set to 1)
 
-**PPP** - Specifies the port number (1 to 999)
+_PPP_ - Specifies the port number (1 to 999)
 
-**F** - Specifies the number of 4x10G fan-out ports (0 to 9)
+_F_ - Specifies the number of 4x10G fan-out ports (0 to 9)
 
-**vvv** - Specifies the VLAN ID number (0 to 4095)
+_vvv_ - Specifies the VLAN ID number (0 to 4095)
 
 ## Port mapping from NPU to Linux interfaces
 [insert image]
