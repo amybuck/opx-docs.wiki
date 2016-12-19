@@ -5,12 +5,12 @@ This information provides a list of all OpenSwitch Base repositories which are m
 | Respository | Description |
 |------------|-------------|
 | opx-base-model | YANG definitions |
-| opx-bcm-lkm | Broadcom Loadable Kernel Module |
-| opx-build-tools | Tools to build SONiC images |
+| opx-bcm-lkm | Broadcom loadable kernel module (LKM) |
+| opx-build-tools | Tools to build OpenSwitch images |
 | opx-common-utils | Common utilities and OS wrapper |
 | opx-db-sql | SQL database implementation |
 | opx-dell-buildimage | Tools to build standard ONIE NOS images |
-| opx-dell-linux-kernel | Configuration file used to build the SONiC image — no changes made to the source files |
+| opx-dell-linux-kernel | Configuration file used to build the OpenSwitch image — no changes made to the source files |
 | opx-docs | OpenSwitch Base documentation |
 | opx-logging | Log functions — syslog |
 | opx-nas-acl | ACL implementation |
