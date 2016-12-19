@@ -23,7 +23,7 @@ Welcome to the OpenSwitch Base software for Dell platforms project!
 
 ### Programming
 - [Application programming](https://github.com/amybuck/opx-docs/wiki/Application-programming)
-- [YANG object modeling}(https://github.com/amybuck/opx-docs/wiki/YANG-object-modeling)
+- [YANG object modeling](https://github.com/amybuck/opx-docs/wiki/YANG-object-modeling)
 - [YANG model reference](https://github.com/amybuck/opx-docs/wiki/YANG-model-reference)
 - [C header generated from YANG model](https://github.com/amybuck/opx-docs/wiki/C-header-generated-from-YANG-model)
 - [Programming examples](https://github.com/amybuck/opx-docs/wiki/Programming-examples)
