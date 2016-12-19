@@ -20,7 +20,7 @@ SAI currently supports only single NPU instance. The following initialization st
 
 **6**. NDI calls `sai_initialize_switch()` with switch profile ID, hardware ID, name of corresponding microcode and callback tables. SAI uses service methods to fetch all vendor and platform specific attributes and then configure and initialize NPU.
 
-**7**. 
+**7**. NDI uses the following values:
 
   - Profile ID is a list of key-value string pairs containing vendor-defined settings
   - Switch hardware ID
