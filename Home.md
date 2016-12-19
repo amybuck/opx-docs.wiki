@@ -10,7 +10,7 @@ Welcome to the OpenSwitch Base software for Dell platforms project!
 - [Install Base on Dell S6000-ON platform](https://github.com/amybuck/opx-docs/wiki/Install-Base-on-Dell-S6000-ON-platform)
 - [Build ONIE NOS installer image](https://github.com/amybuck/opx-docs/wiki/Build-ONIE-NOS-installer-image)
 - [Operations and commands](https://github.com/amybuck/opx-docs/wiki/Operation-and-commands)
-- Build OpenSwitch Base
+- [Build OpenSwitch system](https://github.com/amybuck/opx-docs/wiki/Build-OpenSwitch-system)
 
 ### Network configuration
 - [CPS API network configuration](https://github.com/amybuck/opx-docs/wiki/CPS-API-network-configuration)
@@ -22,12 +22,12 @@ Welcome to the OpenSwitch Base software for Dell platforms project!
 - [Quality of service (QoS)](https://github.com/amybuck/opx-docs/wiki/Quality-of-service)
 
 ### Programming
-- Application programming
-- YANG object modeling
+- [Application programming](https://github.com/amybuck/opx-docs/wiki/Application-programming)
+- [YANG object modeling}(https://github.com/amybuck/opx-docs/wiki/YANG-object-modeling)
 - [YANG model reference](https://github.com/amybuck/opx-docs/wiki/YANG-model-reference)
-- C header generated from YANG model
-- Programming examples
-- CPS application templates
+- [C header generated from YANG model](https://github.com/amybuck/opx-docs/wiki/C-header-generated-from-YANG-model)
+- [Programming examples](https://github.com/amybuck/opx-docs/wiki/Programming-examples)
+- [CPS application templates](https://github.com/amybuck/opx-docs/wiki/CPS-application-templates)
 
 ### Topologies
 
@@ -35,4 +35,4 @@ Welcome to the OpenSwitch Base software for Dell platforms project!
 
 ### Contributing
 - [Contributing to OpenSwitch Base](https://github.com/amybuck/opx-docs/wiki/Contributing-to-Base)
-- Reporting bugs
+- [Reporting bugs](https://github.com/amybuck/opx-docs/wiki/Reporting-bugs)
