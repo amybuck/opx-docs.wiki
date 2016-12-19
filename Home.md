@@ -22,7 +22,7 @@ Welcome to the OpenSwitch Base software for Dell platforms project!
 - [Quality of service (QoS)](https://github.com/amybuck/opx-docs/wiki/Quality-of-service-(QoS))
 
 ### Programming
-- [Application programming](https://github.com/amybuck/opx-docs/wiki/Application-programming)
+- [Application programming for OpenSwitch](https://github.com/amybuck/opx-docs/wiki/Application-programming-for-OpenSwitch)
 - [YANG object modeling](https://github.com/amybuck/opx-docs/wiki/YANG-object-modeling)
 - [YANG model reference](https://github.com/amybuck/opx-docs/wiki/YANG-model-reference)
 - [C header generated from YANG model](https://github.com/amybuck/opx-docs/wiki/C-header-generated-from-YANG-model)
