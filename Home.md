@@ -13,8 +13,8 @@ Welcome to the OpenSwitch Base software for Dell platforms project!
 - Build OpenSwitch Base
 
 ### Network configuration
-- CPS API network configuration
-- Interfaces
+- [CPS API network configuration](https://github.com/amybuck/opx-docs/wiki/CPS-API-network-configuration)
+- [Interfaces](https://github.com/amybuck/opx-docs/wiki/Interfaces)
 - Layer 2
 - Layer 3
 - Monitoring
