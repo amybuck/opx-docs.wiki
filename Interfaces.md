@@ -144,3 +144,26 @@ Delete bond interface
     $ ip link show | grep bond1
 
 See _Bonding_ on [kernel.org](https://www.kernel.org/) for more information about how to use Linux bond interfaces, and see [Programming examples](https://github.com/amybuck/opx-docs/wiki/Programming-examples) to learn how to program a bond interface using the CPS API.
+
+## VLAN bridge interfaces
+Virtual LANs (VLANs) define broadcast domains in a Layer 2 network. Each VLAN is modeled as a separate Linux bridge instance, and is exposed as a Linux interface. A Linux bridge interface uses the MAC address from the first port added as its member port.
+
+The bridge interface is operationally up when at least one of its member interfaces is up. You can assign IP addresses to multiple bridge interfaces to create an inter-VLAN routing domain.
+
+Configure IP address on bridge interface
+
+    $ brctl show
+    bridge name     bridge id               STP enabled     interfaces
+    br100           8000.90b11cf49d3c       no              e101-001-0.100
+
+    $ ip addr add 100.1.1.1 dev br100
+
+    $ ifconfig br100
+    br100    Link encap:Ethernet  HWaddr 90:b1:1c:f4:9d:3c
+             inet addr:100.1.1.1  Bcast:0.0.0.0  Mask:255.255.255.255
+             inet6 addr: fe80::92b1:1cff:fef4:9d3c/64 Scope:Link
+             UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+             RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+             TX packets:7 errors:0 dropped:0 overruns:0 carrier:0
+             collisions:0 txqueuelen:0
+             RX bytes:0 (0.0 B)  TX bytes:738 (738.0 B)
