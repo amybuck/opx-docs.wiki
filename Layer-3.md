@@ -110,3 +110,97 @@ The Linux networking stack supports ECMP by adding multiple next-hops to the rou
            nexthop via 4.4.4.7  dev e101-004-0 weight 1
 
 > **NOTE**: The Linux kernel provides limited support for IPv6 multi-path routing.
+
+## Layer 3 routing topology example
+When you configure an IP address, use any Linux utility command such as `ip addr add` or `ifconfig` to configure an interface.
+
+[insert image]
+
+#### Configure IP address on R1
+
+    $ ip addr add 10.1.1.1/24 dev e101-007-0
+
+    $ ip addr add 11.1.1.1/24 dev e101-001-0
+
+#### Configure IP address on R2
+
+    $ ip addr add 10.1.1.2/24 dev e101-007-0
+
+    $ ip addr add 12.1.1.1/24 dev e101-001-0
+
+#### Verify IP address configuration on R1
+
+    $ ip addr show e101-007-0
+    16: e101-007-0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group
+    default qlen 500
+       link/ether 74:e6:e2:f6:af:87 brd ff:ff:ff:ff:ff:ff
+       inet 10.1.1.1/24 scope global e101-007-0
+          valid_lft forever preferred_lft forever
+       inet6 fe80::76e6:e2ff:fef6:af87/64 scope link
+          valid_lft forever preferred_lft forever
+
+    $ ip addr show e101-001-0
+    10: e101-001-0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group
+    default qlen 500
+       link/ether 74:e6:e2:f6:af:81 brd ff:ff:ff:ff:ff:ff
+       inet 11.1.1.1/24 scope global e101-001-0
+          valid_lft forever preferred_lft forever
+       inet6 fe80::76e6:e2ff:fef6:af81/64 scope link
+          valid_lft forever preferred_lft forever
+
+#### Verify IP address configuration on R2
+
+    $ ip addr show e101-007-0
+    16: e101-007-0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group
+    default qlen 500
+       link/ether 74:e6:e2:f6:ba:87 brd ff:ff:ff:ff:ff:ff
+       inet 10.1.1.2/24 scope global e101-007-0
+          valid_lft forever preferred_lft forever
+       inet6 fe80::76e6:e2ff:fef6:ba87/64 scope link
+          valid_lft forever preferred_lft forever
+
+    $ ip addr show e101-001-0
+    10: e101-001-0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group
+    default qlen 500
+       link/ether 74:e6:e2:f6:ba:81 brd ff:ff:ff:ff:ff:ff
+       inet 12.1.1.1/24 scope global e101-001-0
+          valid_lft forever preferred_lft forever
+       inet6 fe80::76e6:e2ff:fef6:ba81/64 scope link
+          valid_lft forever preferred_lft forever
+
+#### Enable interfaces on R1 and R2
+
+    $ ip link set dev e101-007-0 up
+
+    $ ip link set dev e101-001-0 up
+
+#### Configure static route on server on R1
+
+    $ ip route add 12.1.1.0/24 via 10.1.1.2
+
+#### Configure static route to server on R2
+
+    $ ip route add 11.1.1.0/24 via 10.1.1.1
+
+#### Ping neighbor route and server (Server 2) from R1
+
+    $ ping 11.1.1.2
+
+#### View ARP table on R1
+
+    $ arp -n
+    Address      HWtype  HWaddress           Flags Mask      Iface
+    11.1.1.2     ether   00:00:00:1d:9a:bd   C               e101-001-0
+    10.1.1.2     ether   74:e6:e2:f6:ba:87   C               e101-007-0
+
+#### View ARP table on R2
+
+    $ arp -n
+    Address      HWtype  HWaddress           Flags Mask      Iface
+    10.1.1.1     ether   74:e6:e2:f6:af:87   C               e101-007-0
+    12.1.1.2     ether   00:00:00:1d:9a:be   C               e101-001-0
+
+See [Programming examples](https://github.com/amybuck/opx-docs/wiki/Programming-examples) for information on how to program routines using the CPS API.
+
+## Dynamic routing
+To enable dynamic routing, configure BGP and OSPF using open-source routing stacks, such as Quagga, Bird, and other third-party applications.
