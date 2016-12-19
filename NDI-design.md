@@ -34,7 +34,7 @@ SAI currently supports only single NPU instance. The following initialization st
   - Port state change notification
   - Switch shutdown request notification: adapter can also request for NPU shutdown due to an unrecoverable failure on a maintenance operation
 
-The following default platform properties are maintained by NDI in a per platform configuration file. Some of the attributes may be maintained by either NAS or only Upper layer: 
+The following default platform properties are maintained by NDI in a per platform configuration file. Some of the attributes may be maintained by either NAS or only upper layer: 
 
 - NPU vendor and chip ID
 - UFT table size
