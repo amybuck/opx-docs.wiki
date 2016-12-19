@@ -66,7 +66,7 @@ This object is what you generally interact with from a system perspective. Throu
 ### Breakout
 This action allows you to select a port and configure the breakout mode. 
 
-**NOTE**: To successfully configure breakout mode for a port, you must delete all previous configuration information.
+> **NOTE**: To successfully configure breakout mode for a port, you must delete all previous configuration information.
 
 | Name | Description |
 |------------|-------------|
