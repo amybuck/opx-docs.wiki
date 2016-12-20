@@ -1,6 +1,6 @@
 This information describes the NAS run-time processes and components.
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/run_time.png)
 
 ## NAS software processes
 - `opx_object_service` - Runs the CPS broker which mediates all CPS operations and events
