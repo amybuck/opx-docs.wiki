@@ -132,3 +132,42 @@ See [delete_mac_table_entry.py](https://github.com/amybuck/opx-docs/wiki/delete_
 To delete the MAC address from all VLANs, specify the vlan attribute and its value in the object. To delete all MAC entries from an interface, specify the `ifindex` attribute and its value in the object. To delete MAC entries from both a VLAN and member interface, specify the `vlan` and `ifindex` attributes and their values in the object.
 
 Deletion of static entries based only on VLAN, interface or a VLAN/interface combination is not supported. To delete a static entry, you must add the `mac-address`, `vlan`, and `ifindex` attributes and their values to the object.
+
+## Delete MAC address table entries from multiple VLANs
+
+**1**. Import the CPS object Python library.
+
+    import cps_utils
+
+**2**. Define the VLANs to remove MAC address entries from.
+
+    vlan_list=[1,2,3,4,5]
+
+**3**. Create the CPS object.
+
+    obj = cps_utils.CPSObject('base-mac/flush')
+
+**4**. Add the VLAN list to the CPS object.
+
+    count  = 0
+    el = ["input/filter","0","vlan"]
+    for vlan in vlan_list:
+      obj.add_embed_attr(el,   vlan)
+      count = count + 1
+    el[1] = str(count)
+
+**5**. Associate the operation to the CPS object.
+
+    tr_obj = ('rpc', obj.get())
+
+**6**. Create a transaction object.
+
+    transaction = cps_utils.CPSTransaction([tr_obj])
+
+**7**. Verify the return value.
+
+    ret = transaction.commit()
+    if not ret:
+      raise RuntimeError("Error Flushing entries from MAC Table")
+
+See [remove_mac_table_entries_from_multiple_vlans.py](https://github.com/amybuck/opx-docs/wiki/remove_mac_table_entries_from_multiple_vlans.py) to view the Python application example, or see [remove_mac_table_entries_from_multiple_vlans.c](https://github.com/amybuck/opx-docs/wiki/remove_mac_table_entries_from_multiple_vlans.c) to view the C application example.
