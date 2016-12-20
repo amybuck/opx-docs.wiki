@@ -10,7 +10,7 @@
 
 **3**. Register a key with the event service to receive notification when an event is published.
 
-    cps.event_register(handle, cps.key_from_name('observed','dell-base-if-cmn/if/interfaces/interface'))
+    cps.event_register(handle, cps.key_from_name('observed','dell-opx-if-cmn/if/interfaces/interface'))
     while True:
       # wait for the event
       obj = cps.event_wait(handle)
@@ -32,7 +32,7 @@ See [register_for_events.py](https://github.com/amybuck/opx-docs/wiki/register_f
 
 **3**. Create a CPS object.
 
-    obj = cps_utils.CPSObject('dell-base-if-cmn/if/interfaces/interface',qual='observed', data= {"ifindex":23})
+    obj = cps_utils.CPSObject('dell-opx-if-cmn/if/interfaces/interface',qual='observed', data= {"ifindex":23})
 
 **4**. Publish the CPS object.
 
