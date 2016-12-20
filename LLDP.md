@@ -4,7 +4,7 @@ LLDP-capable devices transmit information in type, length, and value (TLV) messa
 
 TLVs fall into either basic management TLVs or organizationally-defined TLVs
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/nas_lldp.png)
 
 ## Compliance to standards
 LLDP complies to the IEEE 802.1AB (2005) standard.
@@ -14,5 +14,4 @@ LLDP complies to the IEEE 802.1AB (2005) standard.
 - NAS Packet I/O module shall be responsible for sending the received LLDP packet to appropriate LLDP Application Module.
 - LLDPD is provided as part of the base package. User can install LLDPAD and execute it. Only one of them must be executed to guarantee packet Tx/Rx.
 
-[insert image]
-
+![](https://github.com/amybuck/opx-docs/blob/master/images/nas_lldp2.png)
