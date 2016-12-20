@@ -1,10 +1,10 @@
-This information includes an example which shows the C header file generated from the sFlow YANG model by the OpenSwitch object library YANG parser.
+This information includes an example which shows the C header file generated from the sFlow YANG model by the CPS object library YANG parser.
 
 The YANG model has two top-level containers:
 - YANG list named entry
 - YANG container named socket-address
 
-The OpenSwitch object library YANG parser generates the C header for this YANG model. The header includes the C definitions for the YANG entities:
+The CPS object library YANG parser generates the C header for this YANG model. The header includes the C definitions for the YANG entities:
 
 - Category for the YANG model:
   - `cps_api_obj_CAT_BASE_SFLOW`
@@ -16,4 +16,3 @@ The OpenSwitch object library YANG parser generates the C header for this YANG m
 - Attribute IDs for each property in each YANG container:
   - `BASE_SFLOW_ENTRY_IFINDEX`
   - `BASE_SFLOW_ENTRY_DIRECTION`
-
