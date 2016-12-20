@@ -2,7 +2,7 @@ NAS provides a CPS API for managing the NPU functionality. NAS holds the core fu
 
 > **NOTE**: NAS should not be application or protocol aware, as this allows applications to be changed without requiring a change to the NAS.
 
-The NAS has the following goals:
+NAS has the following goals:
 - Provide a CPS API (at northbound) for third-party development that provides a series of building blocks on which applications can be constructed
 - Support the packet I/O functionality of the NPU
 - Integrate the Linux OS with the NPU functionality
