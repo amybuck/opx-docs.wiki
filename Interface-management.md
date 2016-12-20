@@ -1,6 +1,6 @@
 The NAS port management feature consists of managing physical ports and providing logical resources for applications to use.
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/map_ports.png)
 
 - NAS Port Management exposes the `dell-base-phy-interface.yang` model to clients. Through this model, applications are given access to NPU port resources.
 - Users will generally add and delete _interfaces_ using physical port objects.
