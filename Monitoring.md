@@ -3,11 +3,11 @@ OpenSwitch Base supports network monitoring features such as sFlow and port mirr
 ## Port mirroring
 Mirroring copies packets from a mirroring source port to a mirroring destination port. In local port mirroring, packets are forwarded from a source port to a destination port on the same system.
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/local_port_mirroring.png)
 
 In remote port mirroring, mirrored packets are forwarded using a dedicated L2 VLAN.
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/remote_port_mirroring.png)
 
 User application can provision mirroring capabilities using the CPS API:
 
