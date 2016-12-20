@@ -34,4 +34,4 @@ The OpenSwitch NAS host-adapter uses a standard Linux ext4 file system. The Linu
 The platform files contain hardware module descriptions that apply to the current platform — the number of physical ports, fans, and power supplies. The default configuration files contain initialization applicable to the current platform, such as the initial SAI configuration and system ACL rules applied at initialization.
 
 ## System startup
-OpenSwitch Base uses the `system` framework to define the system startup sequence - unit definitions are stored in _/lib/systemd/system/opx-nas-init.service_.
+OpenSwitch Base uses the `system` framework to define the system startup sequence — unit definitions are stored in _/lib/systemd/system/opx-nas-init.service_.
