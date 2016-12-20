@@ -102,11 +102,11 @@ Object properties:
 - Can be easily serialized (can be written to, and read from, a persistent or temporary storage device)
 
 Attribute type support:
-- uint8_t
-- uint16_t
-- uint32_t
-- uint64_t
-- char []
+- `uint8_t`
+- `uint16_t`
+- `uint32_t`
+- `uint64_t`
+- `char []`
 - Attributes that contain other attributes
 
 ### Object attributes
