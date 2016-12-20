@@ -16,7 +16,7 @@ The NAS L2 module facilitates the following services:
 
 The following shows the module interfaces with netlink message (interface and FDB related) to communicate to the kernel.
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/nas_mac.png)
 
 NAS L2 MAC module provides L2 FDB related services - it registers the callback handler for MAC learn/age notification from SAI.
 
@@ -27,4 +27,3 @@ This design maintains the features/tables of the kernel as much as possible clos
 The learned MAC addresses at forwarding path will not be pushed to kernel FDB table though it is maintained in software cache.
 
 This module needs to interface with netlink messages (for interface/FDB related) and mainly is interested to `RTM_NEWNEIGH`/`RTM_DELNEIGH` type messages.
-
