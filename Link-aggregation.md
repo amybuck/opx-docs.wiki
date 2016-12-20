@@ -8,7 +8,7 @@ LAG complies to the IEEE 802.3ad (prior 2008) standard. See [http://standards.ie
 ## Network diagram
 The following shows the top level view for LAG functionality in the NAS layer.
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/nas_lag2.png)
 
 ## Design overview
 **1**. NAS registers for all the notification from kernel for interface specific operations and they are received into NAS when an operation is triggered.
@@ -61,4 +61,4 @@ NAS L2 LAG is part of interface object with sub-interface type (LAG). Transport 
 
 The following shows the functional flow/interaction of the LAG module from CPS to the SAI.
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/nas_lag.png)
