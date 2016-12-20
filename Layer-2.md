@@ -1,7 +1,7 @@
 This information describes configuring Layer 2 using Linux commands and includes VLAN bridging, spanning-tree, and link layer discovery protocol (LLDP). You can also write applications that access the CPS API to configure Layer 2.
 
 ## VLAN bridging
-The OpenSwitch software supports Layer 2 VLAN bridging by modeling each VLAN as a separate Linux bridge instance. Each physical or LAG port that is a VLAN member is modeled by adding its corresponding Linux interface to the bridge instance. See CPS Application Examples for examples of how to create a VLAN and assign members using the CPS API.
+The OpenSwitch software supports Layer 2 VLAN bridging by modeling each VLAN as a separate Linux bridge instance. Each physical or LAG port that is a VLAN member is modeled by adding its corresponding Linux interface to the bridge instance. See [Application examples](https://github.com/amybuck/opx-docs/wiki/Application-examples) for examples of how to create a VLAN and assign members using the CPS API.
 
 Creating a VLAN using the Linux bridge command is a two-step process — create the bridge instance, and then add a tagged member to the new bridge instance. The Base NAS host-adapter determines the VLAN ID associated with each bridge instance using the VLAN ID of the first tagged member port assigned to the bridge instance.
 
@@ -165,6 +165,6 @@ The OpenSwitch supports the Linux link layer discovery protocol (LLDP) daemon on
     -------------------------------------------------------------------------------
 
 ## MAC address forwarding database
-The OpenSwitch software provides a CPS API/data model for configuring and managing the MAC forwarding database using the CPS API. See CPS API Application Examples for an example of how to access and configure the MAC address forwarding database (FDB).
+The OpenSwitch software provides a CPS API/data model for configuring and managing the MAC forwarding database using the CPS API. See [Application examples](https://github.com/amybuck/opx-docs/wiki/Application-examples) for an example of how to access and configure the MAC address forwarding database (FDB).
 
-The OpenSwitch software implementation does not support Linux commands to configure the MAC Address FDB.
+> **NOTE**: The OpenSwitch software implementation does not support Linux commands to configure the MAC Address FDB.
