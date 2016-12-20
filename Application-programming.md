@@ -16,7 +16,7 @@ Client applications operate on objects and subscribe to events published by serv
 
 To understand how the CPS infrastructure operates, consider a very basic temperature control (TC) application. It shows how the CPS object model disaggregates client and server applications. The client is the TC application, and the server is the platform adaptation service (PAS) component.
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/temperature_control.png)
 
 The TC application increases the speed of a system fan when the value reported by a temperature sensor exceeds a pre-defined high threshold — it decreases the fan speed when the temperature falls below another (lower) threshold. 
 
