@@ -1,4 +1,4 @@
-The network adaptation service (NAS) handles the networking functionality. The NAS daemon listens to netlink events for Layer 2 and Layer 3 configurations, and programs the NPU. You have two available methods for network configuration — using the OpenSwitch object library APIs or Linux commands (Linux native APIs).
+The network adaptation service (NAS) handles the networking functionality. The NAS daemon listens to netlink events for Layer 2 and Layer 3 configurations, and programs the NPU. You have two available methods for network configuration — using the CPS object library APIs or Linux commands (Linux native APIs).
 
 ## Using CPS APIs
 - **Interfaces** — Physical, link aggregation, virtual local area network (VLAN), fanout (4x10G) using scripts
