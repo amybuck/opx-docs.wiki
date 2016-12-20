@@ -90,7 +90,7 @@ Add a Linux bond interface to a VLAN domain — bond1 is a Linux interface that 
 
     $ brctl delbr br200
 
-##  Spanning-tree (STP)
+##  Spanning-tree provisioning (STP)
 The OpenSwitch software supports spanning-tree provisioning using the CPS API:
 
 - Create a new spanning-tree group
@@ -147,3 +147,24 @@ When you enable STP in a Linux bridge which has tagged VLAN interfaces, the syst
 > **NOTE**: OpenSwitch does not support RSTP, MSTP, and RPVST in a Linux bridge due to a Linux kernel limitation. STP is not supported on a bridge which has multiple member interfaces with different VLAN IDs.
 
 ## Link layer discover protocol (LLDP)
+The OpenSwitch supports the Linux link layer discovery protocol (LLDP) daemon on Linux interfaces. The example shows sample output from the Linux LLDP daemon:
+
+    $ lldpcli show neighbors
+    -------------------------------------------------------------------------------
+    LLDP neighbors:
+    -------------------------------------------------------------------------------
+    Interface:    e101-003-0, via: LLDP, RID: 3, Time: 0 day, 01:17:18
+      Chassis:
+        ChassisID:    mac 90:b1:1c:f4:9d:3b
+        SysName:      OS10
+        Capability:   Repeater, on
+        Capability:   Bridge, on
+        Capability:   Router, on
+        Port:
+        PortID:       ifalias ethernet1/1/3
+    -------------------------------------------------------------------------------
+
+## MAC address forwarding database
+The OpenSwitch software provides a CPS API/data model for configuring and managing the MAC forwarding database using the CPS API. See CPS API Application Examples for an example of how to access and configure the MAC address forwarding database (FDB).
+
+The OpenSwitch software implementation does not support Linux commands to configure the MAC Address FDB.
