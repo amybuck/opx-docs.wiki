@@ -16,7 +16,7 @@ Support for hardware simulation includes:
 Support for simulated hardware platform events includes:
 - Device (transceiver, PSU, fan tray) insertion/removal
 - Device (fan, PSU) failures
-- Device state change (temperature increase/decrease, power utilization increase/decrease, cable insertion/removal - link up/down)
+- Device state change (temperature increase/decrease, power utilization increase/decrease, cable insertion/removal — link up/down)
 
 ## Install software on virtual machine
 You can install OpenSwitch on a virtual machine, similar to installing OpenSwitch Base on hardware platforms.
