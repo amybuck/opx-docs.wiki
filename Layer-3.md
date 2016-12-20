@@ -2,7 +2,7 @@ The OpenSwitch supports unicast routing over Linux interfaces using routes in th
 
 The OpenSwitch routing subsystem manages the forwarding information base (FIB). The routing subsystem programs routes with resolved next-hops using ARP/Neighbor table entries received from the Linux kernel.
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/routing_subsystem.png)
 
 ## IPv4 routing
 A routing table entry consists of a destination IP address prefix and at least one next-hop address or a Linux interface.
@@ -61,7 +61,7 @@ OpenSwitch uses ARP and Neighbor table entries to resolve adjacencies by using t
     $ arp -n
     Address HWtype HWaddress Flags Mask Iface 3.3.3.4 ether 90:b1:1c:f4:9d:44 C
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/arp_table_entry.png)
 
 #### Configure IPv6 address
 
@@ -114,7 +114,7 @@ The Linux networking stack supports ECMP by adding multiple next-hops to the rou
 ## Layer 3 routing topology example
 When you configure an IP address, use any Linux utility command such as `ip addr add` or `ifconfig` to configure an interface.
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/ipv4_routing_topology.png)
 
 #### Configure IP address on R1
 
