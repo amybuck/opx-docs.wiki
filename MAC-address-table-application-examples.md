@@ -1,1 +1,48 @@
-**NOTE**: Refer to the dell-base-l2-mac.yang model which defines the MAC address object and attributes.
+**NOTE**: Refer to the dell-base-l2-mac.yang model which defines the MAC address object and attributes before you configure MAC address table settings.
+
+## Create MAC address table entry
+
+**1**. Import the CPS object Python library.
+
+    import cps_utils
+
+**2**. Register the attribute type to convert between the string and byte-array format.
+
+    cps_utils.add_attr_type("base-mac/table/mac-address", "mac")
+
+**3**. Define the MAC address, interface index, and VLAN attributes.
+
+    d = {"mac-address": "00:0a:0b:cc:0d:0e","ifindex": 18,"vlan": "100"}
+
+**4**. Create a CPS object.
+
+    obj = cps_utils.CPSObject('base-mac/table',data= d)
+
+**5**. Associate the operation to the CPS object.
+
+    tr_obj = ('create', obj.get())
+
+**6**. Create a transaction object.
+
+    transaction = cps_utils.CPSTransaction([tr_obj])
+
+**7**. Verify the return value.
+
+    ret = transaction.commit()
+    if not ret:
+      raise RuntimeError ("Error creating MAC Table Entry")
+
+> **NOTE**: When you do not enter a key qualifier, the target is used by default when creating an object.
+
+See [create_mac_table_entry.py](https://github.com/amybuck/opx-docs/wiki/create_mac_table_entry.py) to view the Python application example, or see [create_mac_table_entry.c](https://github.com/amybuck/opx-docs/wiki/create_mac_table_entry.c) to view the C application example.
+
+#### Verify MAC address table entry creation using CPS get
+
+    # cps_get_oid.py base-mac/query
+
+    Key:   1.16.1048594.
+    base-mac/query/ifindex   =  18
+    base-mac/query/actions   =  2
+    base-mac/query/static   =  1
+    base-mac/query/mac-address   =  000a0bcc0d0e
+    base-mac/query/vlan   =  100
