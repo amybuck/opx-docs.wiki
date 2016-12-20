@@ -1,6 +1,6 @@
 > **NOTE**: Refer to the dell-base-l2-mac.yang model which defines the MAC address object and attributes before you configure MAC address table settings.
 
-## Create MAC address table entry using Python
+## Create MAC address table entry
 
 **1**. Import the CPS object Python library.
 
@@ -47,7 +47,7 @@ See [create_mac_table_entry.py](https://github.com/amybuck/opx-docs/wiki/create_
     base-mac/query/mac-address   =  000a0bcc0d0e
     base-mac/query/vlan   =  100
 
-## Request MAC address table entry using Python
+## Request MAC address table entry
 
 **1**. Import the CPS and CPS object Python library.
 
@@ -94,3 +94,41 @@ See [create_mac_table_entry.py](https://github.com/amybuck/opx-docs/wiki/create_
           raise RuntimeError ("Error Getting MAC Table Entries")
 
 See [get_mac_table_entry.py](https://github.com/amybuck/opx-docs/wiki/get_mac_table_entry.py) to view the Python application example, or see [get_mac_table_entry.c](https://github.com/amybuck/opx-docs/wiki/get_mac_table_entry.c) to view the C application example.
+
+## Delete MAC address table entry
+
+**1**. Import the CPS object Python library.
+
+    import cps_utils
+
+**2**. Register the attribute type to convert between string and byte-array format.
+
+    cps_utils.add_attr_type("base-mac/table/mac-address", "mac")
+
+**3**. Define the MAC address, interface index, and VLAN to delete the static address entry.
+
+    d = {"mac-address": "00:0a:0b:cc:0d:0e", "ifindex": 18, "vlan": "100"}
+
+**4**. Create a CPS object.
+
+    obj = cps_utils.CPSObject('base-mac/table',data= d)
+
+**5**. Add the operation to the CPS object.
+
+    tr_obj = ('delete', obj.get())
+
+**6**. Create a transaction object.
+
+    transaction = cps_utils.CPSTransaction([tr_obj])
+
+**7**. Verify the return value.
+
+    ret = transaction.commit()
+    if not ret:
+      raise RuntimeError("Error deleting entry from MAC Table")
+
+See [delete_mac_table_entry.py](https://github.com/amybuck/opx-docs/wiki/delete_mac_table_entry.py) to view the Python application example, or see [delete_mac_table_entry.c](https://github.com/amybuck/opx-docs/wiki/delete_mac_table_entry.c) to view the C application example.
+
+To delete the MAC address from all VLANs, specify the vlan attribute and its value in the object. To delete all MAC entries from an interface, specify the `ifindex` attribute and its value in the object. To delete MAC entries from both a VLAN and member interface, specify the `vlan` and `ifindex` attributes and their values in the object.
+
+Deletion of static entries based only on VLAN, interface or a VLAN/interface combination is not supported. To delete a static entry, you must add the `mac-address`, `vlan`, and `ifindex` attributes and their values to the object.
