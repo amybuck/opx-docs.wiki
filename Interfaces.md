@@ -59,7 +59,7 @@ Using a breakout cable, you can split a 40GbE physical port into four (quad) 10G
 
 Use the `base-config-fanout` command to fan-out a 40GbE port (true), or disable the port configuration (false), and return the physical port to 40G operation.
 
-    base-config-fanout <_Linux-interface_> [true | false]
+    base-config-fanout <Linux-interface> [true | false]
 
 Example
 
