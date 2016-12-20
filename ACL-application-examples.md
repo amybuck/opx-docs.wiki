@@ -172,3 +172,62 @@ An ACL entry is a rule that consists of a set of filters that define packets to 
     print "Successfully created MAC ACL Entry " + str(mac_eid)
 
 See [create_acl_table.py](https://github.com/amybuck/opx-docs/wiki/create_acl_table.py) to view the Python application example.
+
+#### Verify ACL entry creation using CPS get
+
+    # cps_get_oid.py 'base-acl/entry'
+
+    Key: 1.25.1638505.1638428.1638429. base-acl/entry/table-id = 2
+    base-acl/entry/id = 1
+    base-acl/entry/match/IN_PORT_VALUE = 23
+    base-acl/entry/match/type = 9
+    base-acl/entry/match/SRC_MAC_VALUE/mask = ffffff000000
+    base-acl/entry/match/SRC_MAC_VALUE/addr = 50106e000000
+    base-acl/entry/match/type = 3
+    base-acl/entry/action/PACKET_ACTION_VALUE = 1
+    base-acl/entry/action/type = 3
+    base-acl/entry/npu-id-list = 0
+    base-acl/entry/priority = 512
+
+## Delete ACL entry using Python
+
+**1**. Import the CPS object Python library.
+
+    import cps_utils
+
+**2**. Define the enum map.
+>  **NOTE**: A CPS Python application does not automatically map the YANG model enum name to a number.
+
+    e_stg = {'INGRESS': 1, 'EGRESS': 2}
+    e_ftype = {'SRC_MAC': 3, 'DST_MAC': 4, 'SRC_IP': 5, 'DST_IP': 6, 'IN_PORT': 9, 'DSCP': 21}
+    e_atype = {'PACKET_ACTION': 3, 'SET_TC': 10}
+    e_ptype = {'DROP': 1}
+
+**3**. Register the attribute type with the CPS utility for attributes with non-integer values.
+
+    type_map = {
+    'base-acl/entry/SRC_MAC_VALUE/addr': 'mac',
+    'base-acl/entry/SRC_MAC_VALUE/mask': 'mac',
+    }
+    for key,val in type_map.items():
+      cps_utils.cps_attr_types_map.add_type(key, val)
+
+**4**. Define the table and entry ID key values and create the CPS object.
+
+    cps_obj = cps_utils.CPSObject(module='base-acl/entry', data={'table-id': 'id': mac_eid})
+
+**5**.  Associate the object with a CPS operation.
+
+    cps_update = ('delete', cps_obj.get())
+
+**6**. Add the operation and object pair to a new CPS transaction.
+
+    cps_trans = cps_utils.CPSTransaction([cps_update])
+
+**7**. Verify the return value.
+
+    r = cps_trans.commit()
+    if not ret:
+      raise RuntimeError ("Error deleting ACL Entry")
+
+See [delete_acl.py](https://github.com/amybuck/opx-docs/wiki/delete_acl.py) to view the Python application example.
