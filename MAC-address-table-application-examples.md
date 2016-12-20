@@ -46,3 +46,5 @@ See [create_mac_table_entry.py](https://github.com/amybuck/opx-docs/wiki/create_
     base-mac/query/static   =  1
     base-mac/query/mac-address   =  000a0bcc0d0e
     base-mac/query/vlan   =  100
+
+## Request MAC address table entry
