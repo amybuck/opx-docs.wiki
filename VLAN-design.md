@@ -5,4 +5,4 @@
 
 A VLAN in the NPU will be associated to a bridge in the kernel. The opposite applies for open source offering - a bridge will map to a VLAN in the NPU.
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/nas_vlan.png)
