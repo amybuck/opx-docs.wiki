@@ -2,8 +2,8 @@ This information describes how to install the OpenSwitch OPX on the S6000-ON ser
 
 ## Requirements
 - Dell ONIE-enabled device with ONIE pre-installed (supports S6000-ON series for this release)
-- Base ONIE installer binary
-- Base NAS host-adapter package
+- OPX ONIE installer binary
+- OPX NAS host-adapter package
 
 ## Prerequisites
 Verify you have connected the ONIE-enabled device correctly:
@@ -27,7 +27,7 @@ When you power up the ONIE-enabled device, the boot menu displays with the softw
 * **Embed ONIE** — Formats an empty disk and installs ONIE.
 * **Diag ONIE** — Runs system diagnostics.
 
-> **NOTE**: If you have a current OS installed on your ONIE-enabled device, use the **Uninstall OS** option before starting installation of the Base image.
+> **NOTE**: If you have a current OS installed on your ONIE-enabled device, use the **Uninstall OS** option before starting installation of the OPX image.
 
 ### Automatic installation
 You can automatically (zero-touch) install an OPX image using the ONIE discovery process (see [Software Image Discovery](https://github.com/opencomputeproject/onie/wiki/Design-Spec-SW-Image-Discovery)). Before you start installation, ensure that the image file follows the naming convention required for ONIE auto-discovery. The image filename must start with the keyword "onie-installer".
@@ -51,7 +51,7 @@ To start installation, you need the IP address of the Management interface, alon
 
     $ ifconfig eth0 <ipaddress> netmask <mask>
 
-**6.** (Optional) Install the Base image on the switch.  
+**6.** (Optional) Install the OPX image on the switch.  
 
     $ onie-nos-install https://dell-networking.bintray.com/opx-images/opx-onie-installer/1.0/onie-installer-x86_64.bin
 
@@ -59,7 +59,7 @@ To start installation, you need the IP address of the Management interface, alon
   
     $ echo "nameserver 8.8.8.8" > /etc/resolv.conf
 
-The ONIE software automatically reboots the switch. You are now ready to install Base NAS host-adapter packages.
+The ONIE software automatically reboots the switch. You are now ready to install OPX NAS host-adapter packages.
 
 ## Install OPX NAS host-adapter packages
 Before installing OPX host-adapter packages, configure the IP address for the Management port (if not previously configured).
@@ -74,7 +74,7 @@ You can use two methods to install OPX NAS host-adapter packages:
 ### OPX NAS host-adapter repository
 **1.** Configure _/etc/apt/sources.list_ to point to the external OPX host-adapter package repository.
 
-    deb https://dell-networking.bintray.com/base-apt jessie main
+    deb https://dell-networking.bintray.com/opx-apt jessie main
 
 **2.** Update and install the package.
 
