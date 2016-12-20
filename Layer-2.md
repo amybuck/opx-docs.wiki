@@ -1,4 +1,4 @@
-This information describes configuring Layer 2 using Linux commands and includes VLAN bridging, spanning-tree, and link layer discovery protocol (LLDP). You can also write applications that access the CPS API to configure Layer 2.
+This information describes configuring Layer 2 using Linux commands and includes VLAN bridging, spanning-tree provisioning (STP), and link layer discovery protocol (LLDP). You can also write applications that access the CPS API to configure Layer 2.
 
 ## VLAN bridging
 The OpenSwitch software supports Layer 2 VLAN bridging by modeling each VLAN as a separate Linux bridge instance. Each physical or LAG port that is a VLAN member is modeled by adding its corresponding Linux interface to the bridge instance. See [CPS application templates](https://github.com/amybuck/opx-docs/wiki/CPS-application-templates) for examples of how to create a VLAN and assign members using the CPS API.
