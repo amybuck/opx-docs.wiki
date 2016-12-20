@@ -44,4 +44,41 @@ If the interface already has an IP address, remove the IP address before continu
     bridge name     bridge id               STP enabled     interfaces
     br100           8000.90b11cf49d3c       no              e101-001-0.100
 
-## Add Linux interface
+### Add Linux interface
+
+**1**. Add a Linux interface directly to a Linux bridge as an untagged member without creating a separate VLAN-specific virtual link. The interface does not have the .100 suffix, which means the interface is an untagged VLAN member.
+
+    $ brctl addif br100 e101-002-0
+
+**2**. Verify the VLAN configuration — a physical port can be an untagged member of only a single VLAN, and you can add a physical port as a tagged member of multiple VLANs.
+
+    $ brctl show
+    bridge name     bridge id               STP enabled     interfaces
+    br100           8000.90b11cf49d3c       no              e101-001-0.100
+
+### Add port to multiple VLAN domains
+
+**1**. To add the same port to a second VLAN, create another VLAN tagged virtual link on the e101-001-0 interface and add the new virtual link to the Linux bridge instance.
+
+    $ brctl addbr br200**
+    $ ip link add link e101-001-0 name e101-001-0.200 type vlan id 200**
+    $ brctl addif br200 e101-001-0.200**
+
+> **NOTE**: All interfaces in a bridge instance must be either untagged or have the same tagged VLAN ID. You cannot configure e101-001-0.100 and e101-002-0.200 in the same Linux bridge instance.
+
+**2**. Verify the VLAN configuration.
+
+    $ brctl show
+    bridge name     bridge id               STP enabled     interfaces
+    br100           8000.90b11cf49d3c       no              e101-001-0.100
+                                                            e101-002-0
+    br200           8000.90b11cf49d3c       no              e101-001-0.200
+
+### Add Linux bond interface
+Add a Linux bond interface to a VLAN domain — bond1 is a Linux interface that maps to a LAG port in the NPU. Add the LAG port to the VLAN associated with the bridge instance in the NPU.
+
+    $ ip link add link bond1 name bond1.200 type vlan id 200
+    $ brctl addif br200 bond1.200
+
+![](https://github.com/amybuck/opx-docs/blob/master/images/add_linux_bond_interface.png)
+
