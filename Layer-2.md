@@ -82,3 +82,12 @@ Add a Linux bond interface to a VLAN domain — bond1 is a Linux interface that 
 
 ![](https://github.com/amybuck/opx-docs/blob/master/images/add_linux_bond_interface.png)
 
+#### Remove port member from VLAN — remove member from bridge instance
+
+    $ brctl delif br200 e101-001-0.100
+
+#### Delete VLAN — delete bridge instance
+
+    $ brctl delbr br200
+
+##  Spanning-tree
