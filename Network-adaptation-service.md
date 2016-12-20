@@ -12,7 +12,7 @@ The NAS has the following goals:
 
 NAS integrates with Linux in such a way that open source applications like Quagga and a standard DHCP server can be used without modification.
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/nas_design.png)
 
 ## Linux adaptation
 The NAS daemon integrates standard Linux network APIs with NPU hardware functionality, and registers and listens to networking (netlink) events. 
