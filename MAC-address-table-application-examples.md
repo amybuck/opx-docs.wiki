@@ -1,0 +1,1 @@
+**NOTE**: Refer to the dell-base-l2-mac.yang model which defines the MAC address object and attributes.
