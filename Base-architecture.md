@@ -10,7 +10,7 @@ This information describes how Base provides an abstraction of hardware devices 
 - Platform description infrastructure
 - Application and tools
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/opx_component.png)
 
 ## Linux infrastructure
 The Linux infrastructure consists of a collection of services, libraries, and utilities pre-installed in an OpenSwitch generic image. Together with the Linux kernel, these components provide the foundation for the implementation of the OpenSwitch Base NAS host-adapter software components.
@@ -65,7 +65,7 @@ The implementation of the SDI API can use any appr9oach suitable for a given pla
 
 Other approaches not mentioned are also possible, as long as the implementation supports SDI API.
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/prodarch2.png)
 
 This example shows a simple implementation of the standard SDI function `sdi_temperature_get` using `sysfs`.
 
