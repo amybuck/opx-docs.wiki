@@ -79,9 +79,11 @@ A qualifier provides the type of object data to retrieve or act on, and qualifie
 
 An application can use any supported qualifier in a get operation:
 
-- target qualifier — Server application (object owner) returns the values of attributes previously specified in a set operation.
-- observed qualifier — Server application (object owner) returns the values of the attributes already successfully applied to hardware entities (for user configurable attributes), or the last retrieved hardware status information values.
-- real-time qualifier — Server application (object owner) reads the current status of the hardware entity to return the value of a requested attribute.
+| Qualifier | Description |
+|---|---|
+| Target qualifier | Server application (object owner) returns the values of attributes previously specified in a set operation |
+| Observed qualifier | Server application (object owner) returns the values of the attributes already successfully applied to hardware entities (for user configurable attributes), or the last retrieved hardware status information values |
+| Real-time qualifier | Server application (object owner) reads the current status of the hardware entity to return the value of a requested attribute |
 
 ### Observed vs. real-time qualifiers
 The TC example shows when an application uses the observed qualifier to a get operation on the temperature sensor object — the PAS returns the last value read from the sensor (cached value). 
