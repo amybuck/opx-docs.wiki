@@ -90,4 +90,60 @@ Add a Linux bond interface to a VLAN domain — bond1 is a Linux interface that 
 
     $ brctl delbr br200
 
-##  Spanning-tree
+##  Spanning-tree (STP)
+The OpenSwitch software supports spanning-tree provisioning using the CPS API:
+
+- Create a new spanning-tree group
+- Add VLANs to a spanning-tree group
+- Remove VLANs from a spanning-tree group
+- Change the STP state of ports mapped to a spanning-tree group
+- Delete a spanning-tree group
+
+You can run spanning-tree protocols (STPs) including rapid spanning-tree protocol (RSTP), per-VLAN spanning-tree (PVST), and multiple spanning-tree (MST).
+
+See the `dell-base-stp.yang` model for the supported STP parameters. See [Application programming](https://github.com/amybuck/opx-docs/wiki/Application-programming) for information about how to configure the system using YANG models and the CPS API.
+
+Linux STP does not support spanning-tree groups. You can enable spanning-tree independently in each bridge instance using Linux. The software treats STP enabled in a bridge instance as a separate spanning-tree group for each VLAN. If a Linux bridge contains only untagged ports, the software does not support STP on the bridge.
+
+#### Enable STP in Linux bridge
+Create a VLAN in the Linux bridge, and then enable STP on the bridge.
+
+    $ brctl stp br100 on
+
+    $ brctl show br100
+    bridge name     bridge id               STP enabled     interfaces
+    br100           8000.90b11cf4a918       yes             e101-001-0.100
+
+    $ brctl showstp br100
+    br100
+    bridge id              8000.90b11cf4a918
+    designated root        8000.90b11cf4a918
+    root port                 0                    path cost                  0
+    max age                  20.00                 bridge max age            20.00
+    hello time                2.00                 bridge hello time          2.00
+    forward delay            15.00                 bridge forward delay      15.00
+    ageing time             300.00
+    hello timer               0.00                 tcn timer                  0.00
+    topology change timer     0.00                 gc timer                   0.00
+    flags
+    e101-001-0.100 (1)
+    port id                8001                    state                  disabled
+    designated root        8000.90b11cf4a918       path cost                100
+    designated bridge      8000.90b11cf4a918       message age timer          0.00
+    designated port        8001                    forward delay timer        0.00
+    designated cost           0                    hold timer                 0.00
+    flags
+
+#### Disable STP in Linux bridge
+
+    $ brctl stp br100 off
+
+    $ brctl show br100
+    bridge name     bridge id               STP enabled     interfaces
+    br100           8000.90b11cf4a918       no              e101-001-0.100
+
+When you enable STP in a Linux bridge which has tagged VLAN interfaces, the system creates a new spanning-tree group and associates the VLAN ID of the bridge with the newly created spanning-tree group. When you delete a bridge from the Linux kernel, the corresponding spanning-tree group is deleted.
+
+> **NOTE**: OpenSwitch does not support RSTP, MSTP, and RPVST in a Linux bridge due to a Linux kernel limitation. STP is not supported on a bridge which has multiple member interfaces with different VLAN IDs.
+
+## Link layer discover protocol (LLDP)
