@@ -41,7 +41,7 @@ The NAS routing module has few logical sub-task functions:
 - Programming NPU via SAI APIs
 - Performing configuration/show commands using object model
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/nas_l3.png)
 
 NAS-Routing functionality is implemented using a few threads.
 
@@ -66,7 +66,7 @@ The main function of this thread is to walk through the route database (radix tr
 
 ## NAS-routing layers
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/nas_l3_2.png)
 
 - Upper-HAL routing (NAS)
   - Handles the Generic Routing Forwarding Information Base(FIB)
