@@ -9,20 +9,20 @@ The NAS port management feature consists of managing physical ports and providin
 
 ## Interface objects
 ### Front panel port
-This object model provides a list of all front panel ports in the system that are known to NAS. Key - the Key for these objects is Unit, Slot, Front Panel Port.
+This object model provides a list of all front panel ports in the system that are known to NAS. The Key for these objects is Unit, Slot, front panel port.
 
 | Name | Description |
 |------------|-------------|
 | unit-id | Chassis that contains the front panel port information |
 | slot-id | Contains the hardware port ID |
 | front-panel-port | Front panel port number |
-| media-id | PAS media ID for the interface - can be used to query the PAS to retrieve port information |
-| port | List of hardware ports the front panel contains - ports can be mapped to NAS ports through the physical port model |
-| control-port | Front panel control port - this special port takes any breakout/breakin requests |
+| media-id | PAS media ID for the interface — can be used to query the PAS to retrieve port information |
+| port | List of hardware ports the front panel contains — ports can be mapped to NAS ports through the physical port model |
+| control-port | Front panel control port — this special port takes any breakout/breakin requests |
 | default-name | Suggested name for the front panel port interfaces |
 
 ### Hardware port
-This object model provides a list of all hardware ports in the system - active or not. Review the fanout mode to determine if it is a valid port.
+This object model provides a list of all hardware ports in the system — active or not. Review the fanout mode to determine if it is a valid port.
 
 | Name | Description |
 |------------|-------------|
@@ -31,7 +31,7 @@ This object model provides a list of all hardware ports in the system - active o
 | npu-id | NPU ID containing the hardware port |
 | hw-port | Physical port |
 | hw-control-port | Control port (or master hardware port) for this specific hardware port |
-| subport-id | NPU-specific hardware port - generally 0-3 for 4x1 ports |
+| subport-id | NPU-specific hardware port — generally 0-3 for 4x1 ports |
 | fanout-mode | Current fanout mode of the hardware port |
 
 ### Physical port
