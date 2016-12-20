@@ -7,7 +7,7 @@ This module facilitates the following services:
 - Retrieve STG specific details (list of VLANs associated to a STG, STP port state)
 - Create/delete STG Instance per Bridge which has STP enabled on it in the kernel
 
-[insert image]
+![](https://github.com/amybuck/opx-docs/blob/master/images/nas_stg.png)
 
 This module mostly works as a pass-through module to configure/retrieval of STG related attributes. There is a limited sanity check made within this module on the parameters passed from CPS layer. NAS L2-STG module maintains limited software cache. This module would instantiate default spanning tree group (STG 0) during the initialization.
 
@@ -23,5 +23,4 @@ It is assumed that the NAS-CoPP module takes care of assigning respective priori
 
 This module listens for VLAN updates from NAS-VLAN module. If default VLAN ID changes (generally VLAN 1 is initialized as default VLAN), it updates the default STG instance associated with default VLAN.
 
-[insert image]
-
+![](https://github.com/amybuck/opx-docs/blob/master/images/nas_stg2.png)
