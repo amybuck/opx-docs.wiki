@@ -1,4 +1,4 @@
-**NOTE**: Refer to the dell-base-l2-mac.yang model which defines the MAC address object and attributes before you configure MAC address table settings.
+> **NOTE**: Refer to the dell-base-l2-mac.yang model which defines the MAC address object and attributes before you configure MAC address table settings.
 
 ## Create MAC address table entry
 
