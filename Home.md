@@ -1,7 +1,7 @@
 Welcome to the OpenSwitch Base documentation!
 
 - [OpenSwitch Base system overview](https://github.com/amybuck/opx-docs/wiki/OpenSwitch-Base-system-overview)
-- [Run-time](https://github.com/amybuck/opx-docs/wiki/NAS-run-time)
+- [Run-time](https://github.com/amybuck/opx-docs/wiki/Run-time)
 - [Architecture](https://github.com/amybuck/opx-docs/wiki/Base-architecture)
   - [Network adaptation service (NAS)](https://github.com/amybuck/opx-docs/wiki/Network-adaptation-service)
   - [Network device interface (NDI)](https://github.com/amybuck/opx-docs/wiki/Network-device-interface)
