@@ -35,7 +35,7 @@ A routing table entry consists of a destination IP address prefix and at least o
     default dev eth0  scope link
     3.3.3.0/24 dev e101-003-0  proto kernel  scope link  src 3.3.3.1
 
-To add a persistent static route that is saved after a reboot, configure the route in the /etc/network/interfaces file. See IP Route Tools for information about how to configure Linux routing.
+To add a persistent static route that is saved after a reboot, configure the route in the _/etc/network/interfaces_ file. See [IP route tools] for information about how to configure Linux routing.
 
 ## IPv6 routing
 You can add, delete, or modify the IPv6 routes and next hops in the IPv6 routing table.
