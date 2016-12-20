@@ -11,9 +11,10 @@ See [NDI design](https://github.com/amybuck/opx-docs/wiki/NDI-design) for more i
 ## NDI vs. SAI
 - NDI is a higher level of abstraction, and uses the SAI API.
 - NDI aggregates and abstracts access to all networking devices (media/optics, FPGA, e.g. BFD functionality). SAI API only implements an SDK abstraction only
-For instance, `ndi_set_port_admin_state(npu_id, port_id, enable)` performs two functions: * enable tx laser, enable rx on QSFP corresponding to NPU port * enable NPU port
+For instance, `ndi_set_port_admin_state(npu_id, port_id, enable)` performs two functions: 
+  - Enable tx laser, enable rx on QSFP corresponding to NPU port 
+  - Enable NPU port
 - NDI implements per platform initialization functions related to networking devices (such as CPLD, FPGA, NPU pre-emphasis), SAI provides NPU specific initialization, and only from the perspective of networking services
 - NDI supports multiple NPUs as part of the API, SAI supports a single NPU per SAI instance
-- The NDI can create multiple SAI instances, in order to support multiple NPU
-- NDI supports NPU “virtualization” (where a “remote” NPU can be addressed by SW running on a card where the NPU is not physically connected), SAI only supports locally connected NPU (such as local PCI bus, to a given NPU)
-
+- The NDI can create multiple SAI instances to support multiple NPU
+- NDI supports NPU _virtualization_ (where a _remote_ NPU can be addressed by SW running on a card where the NPU is not physically connected), SAI only supports locally connected NPU (such as local PCI bus, to a given NPU)
