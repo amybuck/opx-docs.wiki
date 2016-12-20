@@ -37,4 +37,7 @@ Welcome to the OpenSwitch Base documentation!
 - [Contributing to OpenSwitch Base](https://github.com/amybuck/opx-docs/wiki/Contributing-to-Base)
 - [Reporting bugs](https://github.com/amybuck/opx-docs/wiki/Reporting-bugs)
 
-For general information about OpenSwitch project, see [openswitch.net](http://www.openswitch.net).
+### OpenSwitch
+
+- [openswitch.net](http://www.openswitch.net)
+- [How to contribute to OpenSwitch](http://openswitch.net/documents/dev/contribute-code)
