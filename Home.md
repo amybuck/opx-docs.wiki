@@ -1,13 +1,13 @@
 Welcome to the OpenSwitch OPX documentation!
 
-- [OpenSwitch OPX system overview](https://github.com/amybuck/opx-docs/wiki/OpenSwitch-opx-system-overview)
+- [OpenSwitch OPX system overview](https://github.com/amybuck/opx-docs/wiki/OpenSwitch-OPX-system-overview)
 - [Run-time](https://github.com/amybuck/opx-docs/wiki/Run-time)
 - [Architecture](https://github.com/amybuck/opx-docs/wiki/Architecture)
   - [Network adaptation service (NAS)](https://github.com/amybuck/opx-docs/wiki/Network-adaptation-service)
   - [Network device interface (NDI)](https://github.com/amybuck/opx-docs/wiki/Network-device-interface)
 - [Repositories](https://github.com/amybuck/opx-docs/wiki/Repositories)
 - [Hardware virtualization](https://github.com/amybuck/opx-docs/wiki/Hardware-virtualization)
-- [Install OPX on Dell S6000-ON platform](https://github.com/amybuck/opx-docs/wiki/Install-opx-on-Dell-S6000-ON-platform)
+- [Install OPX on Dell S6000-ON platform](https://github.com/amybuck/opx-docs/wiki/Install-OPX-on-Dell-S6000-ON-platform)
 - [Build ONIE NOS installer image](https://github.com/amybuck/opx-docs/wiki/Build-ONIE-NOS-installer-image)
 - [Operations and commands](https://github.com/amybuck/opx-docs/wiki/Operation-and-commands)
 - [OpenSwitch build system](https://github.com/amybuck/opx-docs/wiki/OpenSwitch-build-system)
@@ -34,7 +34,7 @@ Welcome to the OpenSwitch OPX documentation!
 ### Troubleshooting
 
 ### Contributing
-- [Contributing to OpenSwitch Base](https://github.com/amybuck/opx-docs/wiki/Contributing-to-Base)
+- [Contributing to OpenSwitch OPX](https://github.com/amybuck/opx-docs/wiki/Contributing-to-OPX)
 - [Reporting bugs](https://github.com/amybuck/opx-docs/wiki/Reporting-bugs)
 
 ### OpenSwitch
