@@ -26,7 +26,7 @@ The e101-031-0 interface refers to physical port 31 without a fanout, e101-005-4
 Linux interfaces are created during bootup and represent the physical ports on the NPU in a one-to-one mapping. The internal Linux interfaces allow applications to configure physical port parameters including MTU, port state, and link state. Linux interfaces also provide packet I/O functionality and support applications in control plane transmission (sending and receiving).
 
 ## Map CPU port to Linux interface
-The OpenSwitch software creates a dedicated Linux interface that maps to the CPU port. Configure control-plane policy (CoPP) queue rates by specifying npu0 as the port in the QoS CPS API.
+The OPX software creates a dedicated Linux interface that maps to the CPU port. Configure control-plane policy (CoPP) queue rates by specifying npu0 as the port in the QoS CPS API.
 
 ## Physical ports
 The status of a physical port is administratively down by default. Each interface has its own MAC address that is reserved and derived from the system MAC address. Use standard Linux commands to configure physical interface parameters.
@@ -54,12 +54,12 @@ The status of a physical port is administratively down by default. Each interfac
 
 See [Programming examples](https://github.com/amybuck/opx-docs/wiki/Programming-examples) to learn how to program physical port configuration using the CPS API.
 
-## Fan-out (4x10G) interfaces
+## Fanout (4x10G) interfaces
 Using a breakout cable, you can split a 40GbE physical port into four (quad) 10GbE SFP+ ports — only if supported by the NPU. Each 4x10G port is represented by a Linux interface with a fan-out field in the interface name that identifies the 4x10G port.
 
 Use the `base-config-fanout` command to fan-out a 40GbE port (true), or disable the port configuration (false), and return the physical port to 40G operation.
 
-    base-config-fanout <Linux-interface> [true | false]
+    base-config-fanout <_Linux-interface_> [true | false]
 
 Example
 
