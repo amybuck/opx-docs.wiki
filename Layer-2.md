@@ -167,4 +167,4 @@ The OpenSwitch supports the Linux link layer discovery protocol (LLDP) daemon on
 ## MAC address forwarding database (FDB)
 The OpenSwitch software provides a CPS API/data model for configuring and managing the MAC forwarding database using the CPS API. See [CPS application templates](https://github.com/amybuck/opx-docs/wiki/CPS-application-templates) for an example of how to access and configure the MAC address forwarding database.
 
-> **NOTE**: The OpenSwitch software implementation does not support Linux commands to configure the MAC Address FDB.
+> **NOTE**: The OpenSwitch software implementation does not support Linux commands to configure the MAC address FDB.
