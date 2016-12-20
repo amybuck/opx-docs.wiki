@@ -1,6 +1,6 @@
 > **NOTE**: Refer to the dell-base-l2-mac.yang model which defines the MAC address object and attributes before you configure MAC address table settings.
 
-## Create MAC address table entry
+## Create MAC address table entry using Python
 
 **1**. Import the CPS object Python library.
 
@@ -47,4 +47,50 @@ See [create_mac_table_entry.py](https://github.com/amybuck/opx-docs/wiki/create_
     base-mac/query/mac-address   =  000a0bcc0d0e
     base-mac/query/vlan   =  100
 
-## Request MAC address table entry
+## Request MAC address table entry using Python
+
+**1**. Import the CPS and CPS object Python library.
+
+    import cps_utils
+    import cps
+
+**2** Register the attribute type to convert between string and byte-array format.
+
+    cps_utils.add_attr_type("base-mac/query/mac-address", "mac")
+
+**3**. Define the MAC address request type.
+
+    d = {"mac-address": "00:0a:0b:cc:0d:0e","request-type":"2"}
+
+**4**. Associate a get operation with the CPS object.
+
+    obj = cps_utils.CPSObject('base-mac/query',data= d)
+
+**5**. Create an object filter list.
+
+    filter_list = []
+
+**6**. Add the filter object.
+
+    filter_list.append(obj.get())
+
+**7**. Create a list for the response.
+
+    lst = []
+
+**8**. Verify objects returned.
+
+    if cps.get(filter_list,lst):
+
+    # Check if get returned objects in the response list
+    if lst:
+      for ret_obj in lst:
+          #  Print the returned Objects
+          cps_utils.print_obj(ret_obj)
+      else:
+          # Empty list
+      else:
+          print "No objects found"
+          raise RuntimeError ("Error Getting MAC Table Entries")
+
+See [get_mac_table_entry.py](https://github.com/amybuck/opx-docs/wiki/get_mac_table_entry.py) to view the Python application example, or see [get_mac_table_entry.c](https://github.com/amybuck/opx-docs/wiki/get_mac_table_entry.c) to view the C application example.
