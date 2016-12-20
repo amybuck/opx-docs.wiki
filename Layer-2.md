@@ -1,9 +1,9 @@
 This information describes configuring Layer 2 using Linux commands and includes VLAN bridging, spanning-tree provisioning (STP), link layer discovery protocol (LLDP), and MAC address forwarding database (FDB). You can also write applications that access the CPS API to configure Layer 2.
 
 ## VLAN bridging
-The OpenSwitch software supports Layer 2 VLAN bridging by modeling each VLAN as a separate Linux bridge instance. Each physical or LAG port that is a VLAN member is modeled by adding its corresponding Linux interface to the bridge instance. See [CPS application templates](https://github.com/amybuck/opx-docs/wiki/CPS-application-templates) for examples of how to create a VLAN and assign members using the CPS API.
+The OPX software supports Layer 2 VLAN bridging by modeling each VLAN as a separate Linux bridge instance. Each physical or LAG port that is a VLAN member is modeled by adding its corresponding Linux interface to the bridge instance. See [CPS application templates](https://github.com/amybuck/opx-docs/wiki/CPS-application-templates) for examples of how to create a VLAN and assign members using the CPS API.
 
-Creating a VLAN using the Linux bridge command is a two-step process — create the bridge instance, and then add a tagged member to the new bridge instance. The Base NAS host-adapter determines the VLAN ID associated with each bridge instance using the VLAN ID of the first tagged member port assigned to the bridge instance.
+Creating a VLAN using the Linux bridge command is a two-step process — create the bridge instance, and then add a tagged member to the new bridge instance. The OPX NAS host-adapter determines the VLAN ID associated with each bridge instance using the VLAN ID of the first tagged member port assigned to the bridge instance.
 
 > **NOTE**: The VLAN is created only after you add the first tagged member to a new bridge instance.
 
@@ -91,7 +91,7 @@ Add a Linux bond interface to a VLAN domain — bond1 is a Linux interface that 
     $ brctl delbr br200
 
 ##  Spanning-tree provisioning (STP)
-The OpenSwitch software supports spanning-tree provisioning using the CPS API:
+The OPX software supports spanning-tree provisioning using the CPS API:
 
 - Create a new spanning-tree group
 - Add VLANs to a spanning-tree group
