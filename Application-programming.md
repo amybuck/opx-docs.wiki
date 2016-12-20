@@ -125,7 +125,7 @@ An application can register for:
 
 When an application publishes an event, subscriber applications receive the event if they have registered a key that has a prefix match with the key associated to the published object. For example, if you publish a target IPv4 address object that has the base-ip/ipv4/address hierarchy.
 
-The object key for the object is {`target, base-ip, ipv4, address`}, and the qualifier (in this case `target`) is always a mandatory part of the key.
+The object key for the object is `{target, base-ip, ipv4, address}`, and the qualifier (in this case `target`) is always a mandatory part of the key.
 
 Any application that subscribes for objects that match any of the following keys receives the event:
 - Key 1: `{target, base-ip}` — Receives all events for objects under base-ip
