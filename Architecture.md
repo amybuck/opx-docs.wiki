@@ -1,4 +1,4 @@
-This information describes how Base provides an abstraction of hardware devices for network switching platforms in a Linux environment. Each component implements as set of well-defined APIs using full software modularity with hardware and software platform abstractions.
+This information describes how the OpenSwitch Base architecture provides an abstraction of hardware devices for network switching platforms in a Linux environment. Each component implements as set of well-defined APIs using full software modularity with hardware and software platform abstractions.
 
 ## Components
 - Linux infrastructure
