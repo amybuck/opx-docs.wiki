@@ -1,4 +1,4 @@
-This information describes configuring Layer 2 using Linux commands and includes VLAN bridging, spanning-tree provisioning (STP), and link layer discovery protocol (LLDP). You can also write applications that access the CPS API to configure Layer 2.
+This information describes configuring Layer 2 using Linux commands and includes VLAN bridging, spanning-tree provisioning (STP), link layer discovery protocol (LLDP), and MAC address forwarding database (FDB). You can also write applications that access the CPS API to configure Layer 2.
 
 ## VLAN bridging
 The OpenSwitch software supports Layer 2 VLAN bridging by modeling each VLAN as a separate Linux bridge instance. Each physical or LAG port that is a VLAN member is modeled by adding its corresponding Linux interface to the bridge instance. See [CPS application templates](https://github.com/amybuck/opx-docs/wiki/CPS-application-templates) for examples of how to create a VLAN and assign members using the CPS API.
@@ -164,7 +164,7 @@ The OpenSwitch supports the Linux link layer discovery protocol (LLDP) daemon on
         PortID:       ifalias ethernet1/1/3
     -------------------------------------------------------------------------------
 
-## MAC address forwarding database
-The OpenSwitch software provides a CPS API/data model for configuring and managing the MAC forwarding database using the CPS API. See [CPS application templates](https://github.com/amybuck/opx-docs/wiki/CPS-application-templates) for an example of how to access and configure the MAC address forwarding database (FDB).
+## MAC address forwarding database (FDB)
+The OpenSwitch software provides a CPS API/data model for configuring and managing the MAC forwarding database using the CPS API. See [CPS application templates](https://github.com/amybuck/opx-docs/wiki/CPS-application-templates) for an example of how to access and configure the MAC address forwarding database.
 
 > **NOTE**: The OpenSwitch software implementation does not support Linux commands to configure the MAC Address FDB.
