@@ -81,4 +81,4 @@ You can use two methods to install OPX NAS host-adapter packages:
     $ sudo apt-get update
     $ sudo apt-get install opx-dell-s6000
 
-**3.** Log into the switch with **admin** as the default username and password. See [Operations and commands](https://github.com/amybuck/opx-docs/wiki/Operations-and-commands) for more information.
+**3.** Log into the switch with **admin** as the default username and password. See [Operations and commands](https://github.com/open-switch/opx-docs/wiki/Operations-and-commands) for more information.
