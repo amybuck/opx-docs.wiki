@@ -32,7 +32,7 @@
     if not transaction:
        raise RuntimeError ("Error creating Vlan")
 
-See [create_vlan.py](https://github.com/amybuck/opx-docs/wiki/create_vlan.py) to view the Python application example.
+See [create_vlan.py](https://github.com/open-switch/opx-docs/wiki/examples/create_vlan.py) to view the Python application example.
 
 #### Verify VLAN creation using CPS get
 
@@ -94,7 +94,7 @@ See [create_vlan.py](https://github.com/amybuck/opx-docs/wiki/create_vlan.py) to
     if not transaction:
        raise RuntimeError ("Error adding ports to Vlan")
 
-See [add_vlan_port.py](https://github.com/amybuck/opx-docs/wiki/add_vlan_port.py) to view the Python application example.
+See [add_vlan_port.py](https://github.com/open-switch/opx-docs/wiki/add_vlan_port.py) to view the Python application example.
 
 #### Verify VLAN port addition using CPS get
 
@@ -160,7 +160,7 @@ See [add_vlan_port.py](https://github.com/amybuck/opx-docs/wiki/add_vlan_port.py
       raise RuntimeError ("Error in deleting ports to Vlan")
     print "successful"
 
-See [delete_ports_vlan.py](https://github.com/amybuck/opx-docs/wiki/delete_ports_vlan.py) to view the Python application example.
+See [delete_ports_vlan.py](https://github.com/open-switch/opx-docs/wiki/delete_ports_vlan.py) to view the Python application example.
 
 #### Verify VLAN port deletion using CPS get
 
@@ -219,7 +219,7 @@ See [delete_ports_vlan.py](https://github.com/amybuck/opx-docs/wiki/delete_ports
       raise RuntimeError ("Error in deleting Vlan")
     print "successful"
 
-See [delete_vlan.py](https://github.com/amybuck/opx-docs/wiki/delete_vlan.py) to view the Python application example.
+See [delete_vlan.py](https://github.com/open-switch/opx-docs/wiki/delete_vlan.py) to view the Python application example.
 
 #### Verify VLAN using CPS get
 
