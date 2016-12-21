@@ -1,6 +1,6 @@
-The overall OpenSwitch OPX architecture does not change for the hardware simulation platform (see [Architecture](https://github.com/amybuck/opx-docs/wiki/Architecture)). The main difference is that the low-level device drivers for the SAI and SDI libraries are replaced with the packages that support hardware simulation, and interact with the hardware simulation infrastructure.
+The overall OpenSwitch OPX architecture does not change for the hardware simulation platform (see [Architecture](https://github.com/open-switch/opx-docs/wiki/Architecture)). The main difference is that the low-level device drivers for the SAI and SDI libraries are replaced with the packages that support hardware simulation, and interact with the hardware simulation infrastructure.
 
-![](https://github.com/amybuck/opx-docs/blob/master/images/hardware_virtualization.png)
+![](https://github.com/open-switch/opx-docs/wiki/images/hardware_virtualization.png)
 
 The hardware simulation is implemented using a database (sqlite3) that stores simulated hardware information. This allows user applications of the SDI and SAI VM libraries to set/get hardware state parameters (admin port status: enabled/disabled), and get simulated hardware status information (operational link status: up/down).
 
