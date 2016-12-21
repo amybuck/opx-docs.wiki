@@ -40,7 +40,7 @@
     if not ret:
       raise RuntimeError ("Error creating Route")
 
-See [route_create.py](https://github.com/amybuck/opx-docs/wiki/route_create.py) to view the Python application example.
+See [route_create.py](https://github.com/open-switch/opx-docs/wiki/route_create.py) to view the Python application example.
 
 #### Verify route creation using Linux
 
@@ -83,7 +83,7 @@ See [route_create.py](https://github.com/amybuck/opx-docs/wiki/route_create.py) 
     if not ret:
       raise RuntimeError ("Error creating Route")
 
-See [route_delete.py](https://github.com/amybuck/opx-docs/wiki/route_delete.py) to view the Python application example.
+See [route_delete.py](https://github.com/open-switch/opx-docs/wiki/route_delete.py) to view the Python application example.
 
 ####  Verify route deletion using Linux
 
