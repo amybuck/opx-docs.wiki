@@ -16,7 +16,7 @@
       obj = cps.event_wait(handle)
       print obj
 
-See [register_for_events.py](https://github.com/amybuck/opx-docs/wiki/register_for_events.py) to view the Python application example, or see [register_for_events.c](https://github.com/amybuck/opx-docs/wiki/register_for_events.c) to view the C application example.
+See [register_for_events.py](https://github.com/open-switch/opx-docs/wiki/register_for_events.py) to view the Python application example, or see [register_for_events.c](https://github.com/open-switch/opx-docs/wiki/register_for_events.c) to view the C application example.
 
 ## Publish events
 > **NOTE**: The CPS Python API does not support a function to register a callback for published events.
@@ -38,4 +38,4 @@ See [register_for_events.py](https://github.com/amybuck/opx-docs/wiki/register_f
 
     cps.event_send(handle, obj.get())
 
-See [publish_events.py](https://github.com/amybuck/opx-docs/wiki/publish_events.py) to view the Python application example, or see [publish_events.c](https://github.com/amybuck/opx-docs/wiki/publish_events.c) to view the C application example.
+See [publish_events.py](https://github.com/open-switch/opx-docs/wiki/publish_events.py) to view the Python application example, or see [publish_events.c](https://github.com/open-switch/opx-docs/wiki/publish_events.c) to view the C application example.
