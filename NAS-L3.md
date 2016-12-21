@@ -46,9 +46,9 @@ For certain routes, the next-hop given by the netlink database interface may hav
 
 For each route entry, if the next-hop does not directly map to an ARP table node, the NAS routing thread performs a lookup of the next-hop IP address in the unicast route database to find the best route. If the next-hop of the best route maps to an ARP node, recursive resolution is successful else the next-hop IP address of the best route is looked up recursively to maximum recursive depth (or until a resolved ARP entry is found).
 
-The NAS routing module has few logical subtask functions: 
+The NAS routing module has few logical sub-task functions: 
 
-- Route resolution subtask which handles loose next-hops and explicit next-hops (host routes with L2 information and port information from ARP information)
+- Route resolution sub-task which handles loose next-hops and explicit next-hops (host routes with L2 information and port information from ARP information)
 - ARP/NDP management subtask
 - Programming NPU via SAI APIs
 - Performing configuration/show commands using an object model
@@ -58,38 +58,37 @@ The NAS routing module has few logical subtask functions:
 NAS-Routing functionality is implemented using a few threads.
 
 ### Main thread
-- Handles the CPS object messages from CPS interface for Routes and Next Hop information and ARP/NDP information. This information is fed to CPS event service via Linux netlink interface.
-- Handles routing service requests from northbound via CPS inteface for applications such as PBR, ERSPAN, Mirror and Sflow. These applications invoke CPS APIs to do get/set and publish/subscribe to the NAS Routing.
-- Performs Route lookups, Nexthop lookup, route/nexthop object tracking, configuration/show commands (FIB Table entries, next-hop entries, ECMP count) and book keeping tasks.
+- Handles the CPS object messages from the CPS interface for routes and next-hop information, and ARP/NDP information. This information is fed to the CPS event service via the Linux netlink interface.
+- Handles northbound routing service requests via the CPS inteface for applications such as PBR, ERSPAN, mirror, and sFlow. These applications invoke CPS APIs to perform get/set and publish/subscribe to the NAS routing.
+- Performs route lookups, next-hop lookup, route/next-hop object tracking, configuration/show commands (FIB table entries, next-hop entries, ECMP count) and bookkeeping tasks.
 
 ### Next-hop thread
-- The main function of this thread is to walk through the route database (radix tree of the route) and resolves recursive and simple routes based on nexthop resolution.
+- The main function of this thread is to walk through the route database (radix tree of the route) and resolve recursive and simple routes based on next-hop resolution.
 - Host routes are ARP resolved and installed into hardware by calling SAI APIs.
-- During the process of resolution of nexthop, any dependent resolved routes checked are programmed into hardware using NDI/southbound SAI interface.
+- During the process of resolution of next-hop, any dependent resolved routes checked are programmed into hardware using NDI/southbound SAI interface.
 
 ### Direct route thread
 The main function of this thread is to walk through the route database (radix tree of the route) and resolves recursive and simple routes. During route resolution, resolved routes are programmed into hardware using NDI/southbound SAI interface.
 
 ## Services provided via the CPS interface
-- Configuration of NPU forwarding table modes,configuration of ECMP size, ECMP hash.
-- Show/clear commands for FIB Table entries, nexthop entries, ECMP count.
-- Notification service to clients such as PBR, ERSPAN,sflow for monitoring reachability of Routes and Next hops and also for provide lookup service on them, notification of the next-hop state(reachable, down, up) withh tracking id using its own Object Tracking functionality.
-- Get/Set of routes, next-hop/host entries into FIB for Linux kernel netlink events or applications such as special RTM which needs to program routes into NAS.
+- Configuration of NPU forwarding table modes, configuration of ECMP size, and ECMP hash
+- Show/clear commands for FIB table entries, nexthop entries, and ECMP count
+- Notification service to clients such as PBR, ERSPAN, and sFlow for monitoring reachability of routes and next-hops, and also a lookup service, notification of the next-hop state (reachable, down, up) with tracking ID using its own object tracking functionality.
+- Get/Set of routes, next-hop/host entries into the FIB for the Linux kernel netlink events, or applications such as special RTM which needs to program routes into NAS.
 
 ## NAS-routing layers
 
 ![](https://github.com/amybuck/opx-docs/blob/master/images/nas_l3_2.png)
 
 - Upper-HAL routing (NAS)
-  - Handles the Generic Routing Forwarding Information Base(FIB)
-  - Maintains Direct Routes, Host routes and recursive routes and their dependencies
-  - Resolves the routes based on ARP resolution, host routes, recursive dependencies
-  - Adjusts the FIB actions for ACTION_DROP, TRAP_CPU, ACTION_FORWARD based on route resolution
-  - CPS APIs to interface with Northbound Amazon River and third-party applications
+  - Handles the generic routing forwarding information base (FIB)
+  - Maintains direct routes, host routes, and recursive routes and their dependencies
+  - Resolves the routes based on ARP resolution, host routes, and recursive dependencies
+  - Adjusts the FIB actions for `ACTION_DROP`, `TRAP_CPU`, and `ACTION_FORWARD` based on route resolution
+  - CPS APIs to interface with northbound Dell Networking OS and third-party applications
 
 - Lower HAL routing
-  - Handles NDI Layer
-  - Handles NPU programming for L3 routing (separate for each NPU vendor) and any NPU Routing specific databases (like hardware egress object management etc).
-  - Hal-lower-hal APIs for routing has Generic Routing API definitions that each NPU Vendor can use to adhere to our Lower HAL.
-
-- Southbound NDI will interface with Switch Abstraction Layer(SAL) which SAI Implementation based on open source SAI APIs and Vendor SDK.
+  - Handles NDI layer
+  - Handles NPU programming for L3 routing (separate for each NPU vendor) and any NPU routing-specific databases (hardware egress object management, and so on)
+  - HAL-lower-HAL APIs for routing has generic Rruting API definitions that each NPU vendor can use to adhere to our lower HAL
+- Southbound NDI interfaces with the switch abstraction layer (SAL) which SAI implementation based on open source SAI APIs and vendor SDKs
