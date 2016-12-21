@@ -34,7 +34,7 @@
 
 > **NOTE**: When you do not enter a key qualifier, the target is used by default when creating an object.
 
-See [create_mac_table_entry.py](https://github.com/amybuck/opx-docs/wiki/create_mac_table_entry.py) to view the Python application example, or see [create_mac_table_entry.c](https://github.com/amybuck/opx-docs/wiki/create_mac_table_entry.c) to view the C application example.
+See [create_mac_table_entry.py](https://github.com/open-switch/opx-docs/wiki/create_mac_table_entry.py) to view the Python application example, or see [create_mac_table_entry.c](https://github.com/open-switch/opx-docs/wiki/create_mac_table_entry.c) to view the C application example.
 
 #### Verify MAC address table entry creation using CPS get
 
@@ -93,7 +93,7 @@ See [create_mac_table_entry.py](https://github.com/amybuck/opx-docs/wiki/create_
           print "No objects found"
           raise RuntimeError ("Error Getting MAC Table Entries")
 
-See [get_mac_table_entry.py](https://github.com/amybuck/opx-docs/wiki/get_mac_table_entry.py) to view the Python application example, or see [get_mac_table_entry.c](https://github.com/amybuck/opx-docs/wiki/get_mac_table_entry.c) to view the C application example.
+See [get_mac_table_entry.py](https://github.com/open-switch/opx-docs/wiki/get_mac_table_entry.py) to view the Python application example, or see [get_mac_table_entry.c](https://github.com/open-switch/opx-docs/wiki/get_mac_table_entry.c) to view the C application example.
 
 ## Delete MAC address table entry
 
@@ -127,7 +127,7 @@ See [get_mac_table_entry.py](https://github.com/amybuck/opx-docs/wiki/get_mac_ta
     if not ret:
       raise RuntimeError("Error deleting entry from MAC Table")
 
-See [delete_mac_table_entry.py](https://github.com/amybuck/opx-docs/wiki/delete_mac_table_entry.py) to view the Python application example, or see [delete_mac_table_entry.c](https://github.com/amybuck/opx-docs/wiki/delete_mac_table_entry.c) to view the C application example.
+See [delete_mac_table_entry.py](https://github.com/open-switch/opx-docs/wiki/delete_mac_table_entry.py) to view the Python application example, or see [delete_mac_table_entry.c](https://github.com/open-switch/opx-docs/wiki/delete_mac_table_entry.c) to view the C application example.
 
 To delete the MAC address from all VLANs, specify the `vlan` attribute and its value in the object. To delete all MAC entries from an interface, specify the `ifindex` attribute and its value in the object. To delete MAC entries from both a VLAN and member interface, specify the `vlan` and `ifindex` attributes and their values in the object.
 
@@ -170,4 +170,4 @@ To delete the MAC address from all VLANs, specify the `vlan` attribute and its v
     if not ret:
       raise RuntimeError("Error Flushing entries from MAC Table")
 
-See [remove_mac_table_entries_from_multiple_vlans.py](https://github.com/amybuck/opx-docs/wiki/remove_mac_table_entries_from_multiple_vlans.py) to view the Python application example, or see [remove_mac_table_entries_from_multiple_vlans.c](https://github.com/amybuck/opx-docs/wiki/remove_mac_table_entries_from_multiple_vlans.c) to view the C application example.
+See [remove_mac_table_entries_from_multiple_vlans.py](https://github.com/open-switch/opx-docs/wiki/remove_mac_table_entries_from_multiple_vlans.py) to view the Python application example, or see [remove_mac_table_entries_from_multiple_vlans.c](https://github.com/open-switch/opx-docs/wiki/remove_mac_table_entries_from_multiple_vlans.c) to view the C application example.
