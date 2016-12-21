@@ -129,9 +129,9 @@ See [get_mac_table_entry.py](https://github.com/amybuck/opx-docs/wiki/get_mac_ta
 
 See [delete_mac_table_entry.py](https://github.com/amybuck/opx-docs/wiki/delete_mac_table_entry.py) to view the Python application example, or see [delete_mac_table_entry.c](https://github.com/amybuck/opx-docs/wiki/delete_mac_table_entry.c) to view the C application example.
 
-To delete the MAC address from all VLANs, specify the vlan attribute and its value in the object. To delete all MAC entries from an interface, specify the `ifindex` attribute and its value in the object. To delete MAC entries from both a VLAN and member interface, specify the `vlan` and `ifindex` attributes and their values in the object.
+To delete the MAC address from all VLANs, specify the `vlan` attribute and its value in the object. To delete all MAC entries from an interface, specify the `ifindex` attribute and its value in the object. To delete MAC entries from both a VLAN and member interface, specify the `vlan` and `ifindex` attributes and their values in the object.
 
-Deletion of static entries based only on VLAN, interface or a VLAN/interface combination is not supported. To delete a static entry, you must add the `mac-address`, `vlan`, and `ifindex` attributes and their values to the object.
+> **NOTE**: Deletion of static entries based only on VLAN, interface or a VLAN/interface combinations are not supported. To delete a static entry, you must add the `mac-address`, `vlan`, and `ifindex` attributes and their values to the object.
 
 ## Delete MAC address table entries from multiple VLANs
 
