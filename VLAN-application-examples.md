@@ -32,7 +32,7 @@
     if not transaction:
        raise RuntimeError ("Error creating Vlan")
 
-See [create_vlan.py](https://github.com/amybuck/opx-docs/wiki/create_vlan.py) to view the Python application example.\
+See [create_vlan.py](https://github.com/amybuck/opx-docs/wiki/create_vlan.py) to view the Python application example.
 
 #### Verify VLAN creation using CPS get
 
