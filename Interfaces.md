@@ -144,7 +144,7 @@ A port-channel also known as a link aggregation group (LAG) corresponds to a Lin
 
     $ ip link show | grep bond1
 
-See _Bonding_ on [kernel.org](https://www.kernel.org/) for more information about how to use Linux bond interfaces, and see [Programming examples](https://github.com/amybuck/opx-docs/wiki/Programming-examples) to learn how to program a bond interface using the CPS API.
+See _Bonding_ on [kernel.org](https://www.kernel.org/) for more information about how to use Linux bond interfaces, and see [Programming examples](https://github.com/open-switch/opx-docs/wiki/Programming-examples) to learn how to program a bond interface using the CPS API.
 
 ## VLAN bridge interfaces
 Virtual LANs (VLANs) define broadcast domains in a Layer 2 network. Each VLAN is modeled as a separate Linux bridge instance, and is exposed as a Linux interface. A Linux bridge interface uses the MAC address from the first port added as its member port.
