@@ -23,7 +23,7 @@
     for key,val in type_map.items():
       cps_utils.cps_attr_types_map.add_type(key, val)
 
-See [configure_acl.py](https://github.com/amybuck/opx-docs/wiki/configure_acl.py) to view the Python application example.
+See [configure_acl.py](https://github.com/open-switch/opx-docs/wiki/configure_acl.py) to view the Python application example.
 
 ## Create ACL table using Python
 An ACL table groups entries and allows a packet to match one of the entries in the group. A packet can simultaneously match ACL entries in different tables. The table priority determines the order in which match criteria are applied.
@@ -83,7 +83,7 @@ The allowed-match-list attribute is a YANG leaf list, which takes multiple value
     tbl_id = cps_get_val.get_attr_data ('id')
     print "Successfully created ACL Table " + str(tbl_id)
 
-See [create_acl.py](https://github.com/amybuck/opx-docs/wiki/create_acl.py) to view the Python application example.
+See [create_acl.py](https://github.com/open-switch/opx-docs/wiki/create_acl.py) to view the Python application example.
 
 #### Verify ACL table creation using CPS get
 
@@ -171,7 +171,7 @@ An ACL entry is a rule that consists of a set of filters that define packets to 
     mac_eid = cps_get_val.get_attr_data ('id')
     print "Successfully created MAC ACL Entry " + str(mac_eid)
 
-See [create_acl_table.py](https://github.com/amybuck/opx-docs/wiki/create_acl_table.py) to view the Python application example.
+See [create_acl_table.py](https://github.com/open-switch/opx-docs/wiki/create_acl_table.py) to view the Python application example.
 
 #### Verify ACL entry creation using CPS get
 
@@ -230,4 +230,4 @@ See [create_acl_table.py](https://github.com/amybuck/opx-docs/wiki/create_acl_ta
     if not ret:
       raise RuntimeError ("Error deleting ACL Entry")
 
-See [delete_acl.py](https://github.com/amybuck/opx-docs/wiki/delete_acl.py) to view the Python application example.
+See [delete_acl.py](https://github.com/open-switch/opx-docs/wiki/delete_acl.py) to view the Python application example.
