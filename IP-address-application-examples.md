@@ -29,7 +29,7 @@
     if not ret:
       raise RuntimeError ("Error configuring IP Address")
 
-See [configure_ip_address.py](https://github.com/amybuck/opx-docs/wiki/configure_ip_address.py) to view the Python application example.
+See [configure_ip_address.py](https://github.com/open-switch/opx-docs/wiki/configure_ip_address.py) to view the Python application example.
 
 #### Verify IP address configuring using CPS get
 
@@ -80,7 +80,7 @@ See [configure_ip_address.py](https://github.com/amybuck/opx-docs/wiki/configure
     if not ret:
       raise RuntimeError ("Error creating Vlan")
 
-See [delete_ip_address.py](https://github.com/amybuck/opx-docs/wiki/delete_ip_address.py) to view the Python application example.
+See [delete_ip_address.py](https://github.com/open-switch/opx-docs/wiki/delete_ip_address.py) to view the Python application example.
 
 #### Verify IP address deletion using CPS get
 
