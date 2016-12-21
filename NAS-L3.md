@@ -1,45 +1,57 @@
-The NAS routing subsystem provides the functionality for Layer 3 routing and data base for forwarding information base to program routing information into NPU via the SAI and SDKs.
+The NAS routing subsystem provides functionality for Layer 3 routing, and database for forwarding data to program routing information into the NPU via the SAI and SDKs.
 
 NAS-L3 routing components include:
-- Northbound Interface with CPS APIs
-- Core NAS-L3 Routing functionality
-- L3-NDI(Network Device Interface) Layer in Lower HAL
-- Southbound Interface to SAI APIs
+- Northbound interface with CPS APIs
+- Core NAS-L3 routing functionality
+- L3-NDI(network device interface) layer in lower HAL
+- Southbound interface to SAI APIs
 
 ## NAS routing functionality
-- Handles the Generic Routing Forwarding Information Base(FIB)
-- Maintains Direct Routes, Host routes and recursive routes and their dependencies
-- Resolves the routes based on ARP resolution, host routes, recursive dependencies
-- Adjusts the FIB actions for ACTION_DROP, TRAPCPU, ACTION_FORWARD based route resolution.
-- Layer 3 ECMP Load balancing (Max: 64 paths, Def: 16 paths) along with Layer 2 weighted ECMP provided by other modules.
-- Provides route and nexthop reachability information to other interested applications
-- Interfaces with NDI Layer
-- Handles the CPS object messages for get/set, pub/sub from CPS interface for Routes and Next Hop information , ARP/NDP informaiton from user applications and provides notification service to them.
-- Handles the CPS object messages from any route table manager and programs them to Linux kernel using Native Linux Netlink APIs.
+- Handles the generic routing forwarding information base (FIB)
+- Maintains direct routes, host routes, and recursive routes and their dependencies
+- Resolves routes based on ARP resolution, host routes, and recursive dependencies
+- Adjusts the FIB actions for `ACTION_DROP`, `TRAPCPU`, and `ACTION_FORWARD`-based route resolution
+- Layer 3 ECMP load balancing (max: 64 paths, def: 16 paths) along with Layer 2 weighted ECMP provided by other modules.
+- Provides route and next-hop reachability information to other interested applications
+- Interfaces with the NDI layer
+- Handles the CPS object messages for get/set, pub/sub from the CPS interface for routes and next-hop information, ARP/NDP information from user applications, and provides a notification service
+- Handles the CPS object messages from any route table manager, and programs them to the Linux kernel using native Linux netlink APIs
 
-NAS Routing module is dedicated to handling the FIB related functionality in the hald daemon. NAS Routing module gets Layer3 route information (IP address to nexthop information using CPS model).
+The NAS routing module is dedicated to handling the FIB-related functionality in the hold daemon. The NAS routing module obtains Layer 3 route information (IP address to next-hop information using the CPS model).
 
-NAS gets informed about different types of routes and host route updates of Address Resolution Protocol(ARP) related netlink messages from kernel via CPS API model (which get the events from kernel using Linux db calls) and maintains the Forwarding Information Base(FIB) database and updates the hardware host route table entries via SAI routing API interface .
+The NAS is notified about different types of routes and host route updates of address resolution protocol (ARP) related netlink messages from the kernel via the CPS API model (which get the events from the kernel using Linux database calls), maintains the forwarding information base (FIB) database, and updates the hardware host route table entries via the SAI routing API interface.
 
-SAI Routing will perform the functionality of interfacing with NPU/SDK and hardware table management.
+SAI routing performs the functionality of interfacing with the NPU/SDK and hardware table management.
 
-NAS Routing also performs L3 FIB functionality related to recursive-resolution, equal-cost-multiple-path [ECMP], failover, configuration and objects collection via CPS interface for clearing of hardware tables, show and debug functions.
+NAS routing also performs L3 FIB functionality related to recursive-resolution, equal-cost-multiple-path (ECMP), failover, configuration, and objects collection via the CPS interface for clearing of hardware tables, and show and debug functions.
 
-NAS Routing Thread receives Routes and Next Hop information from CPS event service. Following is the list of CPS object attribute messages: 1. Route add 2. Route delete 3. Next Hop add 4. Next Hop delete 5. Clear Routes
+The NAS routing thread receives routes and next-hop information from the CPS event service. Following is the list of CPS object attribute messages: 
 
-NAS RoutingThread receives ARP resolution information via from ARP/NDP netlink messages via CPS event service. List of CPS object attributes: 1. ARP Resolved 2. ARP Resolving 3. ARP Unresolved 4. ARP Deleted
+- Route add
+- Route delete
+- Next-hop add 
+- Next-hop delete
+- Clear routes
 
-The NAS routing module builds the complete information of all the route entries information called “Forwarding Table database” for programming hardware by merging information from FIB’s local unicast route database and ARP database.
+The NAS routing thread receives ARP resolution information from ARP/NDP netlink messages via the CPS event service. Following is a list of CPS object attributes: 
 
-For certain routes, the next hop given by netlink database interface may have corresponding next-hop information received from database via Kernel ARP Table and for certain routes it may not.
+- ARP resolved 
+- ARP resolving 
+- ARP unresolved 
+- ARP deleted
 
-For each route entry, if the next hop does not directly map to an ARP table’s node then NAS Routing Thread performs look up of next hop IP address in the unicast route database to find the best route. If the next hop of the best route maps to an ARP node, then recursive resolution is successful else the next hop IP address of the best route is looked up recursively to maximum recursive depth or until a resolved ARP entry is found.
+The NAS routing module builds complete information of all route entry information called the _forwarding table database_ for programming hardware by merging information from the FIBs local unicast route database and ARP database.
 
-The NAS routing module has few logical sub-task functions: 
-- Route resolution sub task which handles Loose Next-hops and explicit next-hops (host routes with L2 information and port information from ARP information)
-- ARP/NDP Management sub task
+For certain routes, the next-hop given by the netlink database interface may have corresponding next-hop information received from the database via the kernel ARP table (for certain routes it may not).
+
+For each route entry, if the next-hop does not directly map to an ARP table node, the NAS routing thread performs a lookup of the next-hop IP address in the unicast route database to find the best route. If the next-hop of the best route maps to an ARP node, recursive resolution is successful else the next-hop IP address of the best route is looked up recursively to maximum recursive depth (or until a resolved ARP entry is found).
+
+The NAS routing module has few logical subtask functions: 
+
+- Route resolution subtask which handles loose next-hops and explicit next-hops (host routes with L2 information and port information from ARP information)
+- ARP/NDP management subtask
 - Programming NPU via SAI APIs
-- Performing configuration/show commands using object model
+- Performing configuration/show commands using an object model
 
 ![](https://github.com/amybuck/opx-docs/blob/master/images/nas_l3.png)
 
