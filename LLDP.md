@@ -12,6 +12,6 @@ LLDP complies to the IEEE 802.1AB (2005) standard.
 ## Design overview
 - NAS LLDP maintains no cache
 - The NAS packet I/O module is responsible for sending the received LLDP packets to the appropriate LLDP application module.
-- LLDP is provided as part of the OPX package, and you can install LLDP and execute it. Only one LLDP must be executed to guarantee packet Tx/Rx
+- LLDP is provided as part of the OPX package, and you can install LLDP and execute it — only one LLDP must be executed to guarantee packet Tx/Rx
 
 ![](https://github.com/amybuck/opx-docs/blob/master/images/nas_lldp2.png)
