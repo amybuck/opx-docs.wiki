@@ -166,7 +166,7 @@ The CPS API provides functions for:
 - Operations
 
 ## Object model representation
-OpenSwitch uses the YANG object model, which is converted to C object-model header files for the CPS object library. Other modeling languages can also be used, provided that a suitable parser and header file generation tool are developed. See [YANG object modeling](https://github.com/amybuck/opx-docs/wiki/YANG-object-modeling) for complete information.
+OpenSwitch uses the YANG object model, which is converted to C object-model header files for the CPS object library. Other modeling languages can also be used, provided that a suitable parser and header file generation tool are developed. See [YANG object modeling](https://github.com/open-switch/opx-docs/wiki/YANG-object-modeling) for complete information.
 
 ## API language support
 CPS provides C/C++ and Python application programming interfaces.
