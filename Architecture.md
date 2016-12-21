@@ -73,6 +73,6 @@ This example shows a simple implementation of the standard SDI function `sdi_tem
 The platform description infrastructure describes platform-specific configuration parameters — number of ports per system, supported transceiver modules, mapping of Linux interfaces to physical ports, and number of fans and power supply units. This component also contains the platform-specific system startup configuration and scripts.
 
 ### Applications and tools
-The OpenSwitch software provides a set of tools and commands that allow system administrators to access hardware functionality such as physical port, transceiver information, and system inventory (see [Operation and commands](https://github.com/amybuck/opx-docs/wiki/Operations-and-commands) for more information).
+The OpenSwitch software provides a set of tools and commands that allow system administrators to access hardware functionality such as physical port, transceiver information, and system inventory (see [Operation and commands](https://github.com/open-switch/opx-docs/wiki/Operations-and-commands) for more information).
 
 A thermal control application is also provided to prevent damage of hardware components in case of overheating and/or fan failure.
