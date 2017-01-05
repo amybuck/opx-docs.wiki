@@ -8,3 +8,5 @@ ACL support includes:
 - Matching packet header fields, including MAC address, Ethertype, IP address, IP protocol, TCP/UDP port numbers, and In port
 - Packet actions, including drop, trap/forward to the CPU, redirect to port, change packet fields, and meter
 - Grouping ACL rules to enable multiple rule match for a single packet
+
+(c) 2017 Dell
