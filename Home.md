@@ -13,6 +13,7 @@ Welcome to the OpenSwitch OPX documentation!
 - [OpenSwitch build system](https://github.com/open-switch/opx-docs/wiki/OpenSwitch-build-system)
 
 ### Network configuration
+
 - [CPS API network configuration](https://github.com/open-switch/opx-docs/wiki/CPS-API-network-configuration)
 - [Interfaces](https://github.com/open-switch/opx-docs/wiki/Interfaces)
 - [Layer 2](https://github.com/open-switch/opx-docs/wiki/Layer-2)
@@ -22,6 +23,7 @@ Welcome to the OpenSwitch OPX documentation!
 - [Quality of service (QoS)](https://github.com/open-switch/opx-docs/wiki/Quality-of-service-(QoS))
 
 ### Programming
+
 - [Application programming](https://github.com/open-switch/opx-docs/wiki/Application-programming)
 - [YANG object modeling](https://github.com/open-switch/opx-docs/wiki/YANG-object-modeling)
 - [YANG model reference](https://github.com/open-switch/opx-docs/wiki/YANG-model-reference)
@@ -34,6 +36,7 @@ Welcome to the OpenSwitch OPX documentation!
 ### Troubleshooting
 
 ### Contributing
+
 - [Contributing to OpenSwitch OPX](https://github.com/open-switch/opx-docs/wiki/Contributing-to-OPX)
 - [Reporting bugs](https://github.com/open-switch/opx-docs/wiki/Reporting-bugs)
 
